@@ -3936,6 +3936,24 @@ button.prof-stat-pill{cursor:pointer}
   color:#fde68a;font-weight:900;font-size:.92rem;
 }
 </style>
+<style id="asl-enhancements-css">
+#asl-net-banner{position:fixed;top:46px;left:50%;transform:translateX(-50%);z-index:10099;background:rgba(15,23,42,.95);color:#fde68a;border:1px solid #d97706;border-radius:10px;padding:6px 14px;font-size:.74rem;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.45);max-width:92vw;pointer-events:auto}
+#asl-net-banner.is-ok{background:rgba(6,78,59,.95);color:#a7f3d0;border-color:#10b981}
+.asl-weak-net *,.asl-page-hidden *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+#chat-area .msg-item,#online-users-container .online-item{content-visibility:auto;contain-intrinsic-size:56px}
+.pm-inbox-row{padding:9px 10px;border-bottom:1px solid #1e3557;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pm-inbox-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1;cursor:pointer}
+.pm-inbox-meta{min-width:0;flex:1}
+.pm-inbox-name-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pm-inbox-last{font-size:.7rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-inbox-actions{display:flex;align-items:center;gap:6px;flex:none}
+.pm-thread-dots-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(212,160,23,.4);background:rgba(15,23,42,.8);color:#fde68a;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;flex:none}
+.pm-thread-dots-btn:active{transform:scale(.94)}
+.pm-lock-tag{font-size:.62rem;font-weight:800;color:#fbbf24;background:rgba(217,119,6,.18);border:1px solid rgba(251,191,36,.4);border-radius:6px;padding:1px 6px}
+.rankname-edit-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid #1e3557;background:#071224;border-radius:8px;margin-bottom:5px}
+.rankname-edit-row .rn-badge{min-width:44px;display:flex;align-items:center;gap:4px;font-size:.76rem;font-weight:900;color:#cbd5e1}
+.rankname-edit-row input{flex:1;margin:0!important;padding:6px 8px!important;font-size:.78rem!important}
+</style>
 </head>
 <body>
 
@@ -4573,6 +4591,24 @@ button.prof-stat-pill{cursor:pointer}
           <input id="owner-gift-rubies" type="number" placeholder="روبي" style="width:33%;padding:5px;background:#071224;border:1px solid #d4a017;color:#fff;border-radius:6px;font-size:.75rem">
         </div>
         <button class="btn-submit" style="background:#10b981;font-size:.75rem" onclick="ownerGiftResources()">🎁 إهداء الرصيد</button>
+        <div id="owner-likes-level-box" class="hidden" style="margin-top:7px;padding:8px;border-radius:8px;background:rgba(15,23,42,.9);border:1px solid #f59e0b">
+          <div style="font-size:.72rem;font-weight:900;color:#fde68a;margin-bottom:5px">⭐ تعديل اللايكات والمستوى (صاحب الشات الرسمي)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px">
+            <div>
+              <label style="font-size:.66rem;color:#cbd5e1;display:block;margin-bottom:2px">❤️ عدد اللايكات:</label>
+              <input id="owner-edit-likes-val" type="number" min="0" placeholder="اللايكات" style="width:100%;padding:5px;background:#071224;border:1px solid #f43f5e;color:#fff;border-radius:6px;font-size:.75rem">
+            </div>
+            <div>
+              <label style="font-size:.66rem;color:#cbd5e1;display:block;margin-bottom:2px">⭐ عدد المستوى:</label>
+              <input id="owner-edit-level-val" type="number" min="1" placeholder="المستوى" style="width:100%;padding:5px;background:#071224;border:1px solid #38bdf8;color:#fff;border-radius:6px;font-size:.75rem">
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;margin-bottom:5px">
+            <button type="button" class="btn-submit" style="margin:0;flex:1;background:#be123c;font-size:.66rem;padding:4px" onclick="window.nudgeOwnerStatInput?.('owner-edit-likes-val',100)">+100 لايك</button>
+            <button type="button" class="btn-submit" style="margin:0;flex:1;background:#0369a1;font-size:.66rem;padding:4px" onclick="window.nudgeOwnerStatInput?.('owner-edit-level-val',50)">+50 مستوى</button>
+          </div>
+          <button type="button" class="btn-submit" style="margin:0;background:linear-gradient(90deg,#ec4899,#f59e0b);font-size:.74rem" onclick="window.ownerUpdateLikesAndLevel?.()">✅ حفظ اللايكات والمستوى</button>
+        </div>
         <div id="owner-mod-actions-wrap" style="display:flex;gap:5px;margin-top:6px">
           <button class="btn-submit" style="background:#2563eb;font-size:.7rem" onclick="ownerAction('mute')">كتم</button>
           <button class="btn-submit" style="background:#f97316;font-size:.7rem" onclick="ownerAction('kick')">طرد</button>
@@ -4667,7 +4703,7 @@ button.prof-stat-pill{cursor:pointer}
     <span class="close-modal" onclick="closeModal('icon-menu-modal')">&times;</span>
     <div class="modal-title">⚙️ حسابي</div>
     <div class="menu-list">
-      <div class="menu-item" onclick="closeModal('icon-menu-modal');if(currentUser)openProfile(currentUser)"><i class="fa-solid fa-user"></i>ملفي الشخصي</div>
+      <div class="menu-item" onclick="window.openMyOwnProfile?.()"><i class="fa-solid fa-user"></i>ملفي الشخصي</div>
       <div class="menu-item" onclick="closeModal('icon-menu-modal');openQuickStatusModal()"><i class="fa-solid fa-pen-to-square"></i>تعديل حالتي</div>
       <div class="menu-item" onclick="openChatSettingsModal();closeModal('icon-menu-modal')"><i class="fa-solid fa-comments"></i>إعدادات الدردشة</div>
       <div class="menu-item" onclick="openWallet()"><i class="fa-solid fa-wallet"></i>محفظة</div>
@@ -4947,7 +4983,30 @@ button.prof-stat-pill{cursor:pointer}
   </div>
 </div>
 
-<div id="private-inbox-modal" class="modal-overlay hidden"><div class="modal-card"><span class="close-modal" onclick="closeModal('private-inbox-modal')">&times;</span><div class="modal-title">المحادثات الخاصة</div><div id="private-inbox" class="online-list" style="padding:8px"></div></div></div>
+<div id="asl-net-banner" class="hidden" role="status" aria-live="polite"></div>
+<div id="private-inbox-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('private-inbox-modal')"><div class="modal-card"><span class="close-modal" onclick="closeModal('private-inbox-modal')">&times;</span><div class="modal-title">المحادثات الخاصة</div><div id="private-inbox" class="online-list" style="padding:8px"></div></div></div>
+<div id="pm-thread-menu-modal" class="modal-overlay hidden" style="z-index:10110" onclick="if(event.target===this)closeModal('pm-thread-menu-modal')">
+  <div class="modal-card" style="max-width:320px">
+    <span class="close-modal" onclick="closeModal('pm-thread-menu-modal')">&times;</span>
+    <div id="pm-thread-menu-title" class="modal-title">⋮ خيارات المحادثة</div>
+    <div id="pm-thread-menu-body" class="menu-list" style="padding:8px"></div>
+  </div>
+</div>
+<div id="pm-pin-modal" class="modal-overlay hidden" style="z-index:10120" onclick="if(event.target===this)window.closePmPinModal?.()">
+  <div class="modal-card" style="max-width:320px;padding-bottom:14px">
+    <span class="close-modal" onclick="window.closePmPinModal?.()">&times;</span>
+    <div id="pm-pin-modal-title" class="modal-title">🔒 رمز قفل المحادثة</div>
+    <div style="padding:12px">
+      <div id="pm-pin-modal-desc" style="font-size:.76rem;color:#cbd5e1;margin-bottom:8px;line-height:1.5">أدخل رمز المحادثة للمتابعة:</div>
+      <input id="pm-pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="16" class="edit-input" placeholder="أدخل الرمز (3 أحرف/أرقام على الأقل)" onkeydown="if(event.key==='Enter')window.submitPmPinModal?.()">
+      <div id="pm-pin-error" style="min-height:18px;font-size:.72rem;color:#fca5a5;margin:4px 0 6px;font-weight:700"></div>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn-submit" style="margin:0;flex:1" onclick="window.submitPmPinModal?.()">تأكيد</button>
+        <button type="button" class="btn-submit" style="margin:0;flex:1;background:#475569!important" onclick="window.closePmPinModal?.()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="video-viewer-modal" class="modal-overlay hidden">
   <div id="video-floating-card" class="video-floating-card">
     <div class="video-floating-bar">
@@ -5385,18 +5444,60 @@ button.prof-stat-pill{cursor:pointer}
     };
   }
   const netConn = typeof navigator !== "undefined" ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection) : null;
-  const isWeakNet = Boolean(netConn && (netConn.saveData || netConn.effectiveType === "slow-2g" || netConn.effectiveType === "2g" || netConn.effectiveType === "3g"));
+  let isWeakNet = Boolean(netConn && (netConn.saveData || netConn.effectiveType === "slow-2g" || netConn.effectiveType === "2g" || netConn.effectiveType === "3g"));
   window.__aslIsWeakNet = isWeakNet;
-  const fastUserFetch = (url, opts, ms = (isWeakNet ? 3800 : 2200)) => {
+  window.__aslLastServerAckAt = Date.now();
+  let _fastNetStreak = 0;
+  const syncWeakNetClass = () => {
+    try { document.documentElement.classList.toggle("asl-weak-net", Boolean(isWeakNet)); } catch {}
+  };
+  syncWeakNetClass();
+  window.__aslRecordNetLatency = (rttMs, ok = true) => {
+    if (ok) window.__aslLastServerAckAt = Date.now();
+    if (!ok || rttMs > 2400) {
+      _fastNetStreak = 0;
+      if (!isWeakNet) { isWeakNet = true; window.__aslIsWeakNet = true; syncWeakNetClass(); }
+    } else if (rttMs < 950) {
+      _fastNetStreak++;
+      if (isWeakNet && _fastNetStreak >= 2 && !(netConn && (netConn.saveData || netConn.effectiveType === "slow-2g" || netConn.effectiveType === "2g"))) {
+        isWeakNet = false; window.__aslIsWeakNet = false; syncWeakNetClass();
+      }
+    }
+  };
+  let _netBannerTimer = null;
+  window.__aslShowNetBanner = (msg, isOk = false, autoHideMs = 0) => {
+    const el = document.getElementById("asl-net-banner");
+    if (!el) return;
+    clearTimeout(_netBannerTimer);
+    el.textContent = msg;
+    el.classList.toggle("is-ok", Boolean(isOk));
+    el.classList.remove("hidden");
+    if (autoHideMs > 0) {
+      _netBannerTimer = setTimeout(() => { el.classList.add("hidden"); }, autoHideMs);
+    }
+  };
+  window.__aslHideNetBanner = () => {
+    clearTimeout(_netBannerTimer);
+    document.getElementById("asl-net-banner")?.classList.add("hidden");
+  };
+  window.addEventListener("offline", () => {
+    window.__aslShowNetBanner("⚠️ انقطع الاتصال بالإنترنت — بانتظار عودة الشبكة...", false, 0);
+  });
+  window.addEventListener("online", () => {
+    window.__aslShowNetBanner("🔄 عاد الاتصال بالإنترنت — جارٍ استئناف الجلسة...", true, 2400);
+  });
+  const fastUserFetch = (url, opts, ms = (isWeakNet ? 4200 : 2400)) => {
+    const t0 = Date.now();
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
     return fetch(url, { ...(opts || {}), signal: ctrl?.signal })
       .then(async r => {
+        window.__aslRecordNetLatency(Date.now() - t0, true);
         if (r.status === 404) return { __status: 404, json: null };
         if (!r.ok) return null;
         return { __status: r.status, json: await r.json().catch(() => null) };
       })
-      .catch(() => null)
+      .catch(() => { window.__aslRecordNetLatency(Date.now() - t0, false); return null; })
       .finally(() => { if (timer) clearTimeout(timer); });
   };
   const ASL_LITE_USER_FIELDS = [
@@ -5666,6 +5767,10 @@ button.prof-stat-pill{cursor:pointer}
       }
     }
     if (d.linkPermissions) window._siteLinkPermissions = { owner: true, prince: true, king: true, ...d.linkPermissions };
+    if ("customRankTitles" in d && d.customRankTitles && typeof d.customRankTitles === "object") {
+      window._customRankTitles = { ...d.customRankTitles };
+      window.applyCustomRankTitles?.(d.customRankTitles);
+    }
     const iconWrap = document.getElementById("login-custom-icon-wrap");
     if (iconWrap) {
       if (!window.__aslDefaultLoginIconHtml) window.__aslDefaultLoginIconHtml = iconWrap.innerHTML;
@@ -5918,13 +6023,74 @@ button.prof-stat-pill{cursor:pointer}
   if (cachedRoom) window.__aslRoomSettingsMem[activeRoom] = cachedRoom;
 
   // 2. جلب متوازٍ فائق الخفة عبر Firestore REST بالتوازي مع تحميل SDK
+  const toFsVal = v => {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === "boolean") return { booleanValue: v };
+    if (typeof v === "number") {
+      if (!Number.isFinite(v)) return { integerValue: "0" };
+      return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    }
+    if (typeof v === "string") return { stringValue: v };
+    if (v instanceof Date) return { timestampValue: v.toISOString() };
+    if (Array.isArray(v)) return { arrayValue: { values: v.filter(x => x !== undefined).map(toFsVal) } };
+    if (typeof v === "object") {
+      if (v.__fsServerTs) return { timestampValue: new Date().toISOString() };
+      if (typeof v.timestampValue === "string") return { timestampValue: v.timestampValue };
+      const fields = {};
+      for (const k of Object.keys(v)) {
+        if (v[k] !== undefined) fields[k] = toFsVal(v[k]);
+      }
+      return { mapValue: { fields } };
+    }
+    return { stringValue: String(v) };
+  };
+  const toFsFields = obj => {
+    const fields = {};
+    if (!obj || typeof obj !== "object") return fields;
+    for (const k of Object.keys(obj)) {
+      if (obj[k] !== undefined) fields[k] = toFsVal(obj[k]);
+    }
+    return fields;
+  };
   const fastFetch = (url, opts, ms = (isWeakNet ? 10500 : 6500)) => {
+    const t0 = Date.now();
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
     return fetch(url, { ...(opts || {}), signal: ctrl?.signal })
-      .then(r => (r.ok ? r.json() : null))
-      .catch(() => null)
+      .then(r => {
+        window.__aslRecordNetLatency(Date.now() - t0, r.ok);
+        return r.ok ? r.json() : null;
+      })
+      .catch(() => { window.__aslRecordNetLatency(Date.now() - t0, false); return null; })
       .finally(() => { if (timer) clearTimeout(timer); });
+  };
+  window.__aslFastWriteDocRest = (colPath, docId, payload, ms = (isWeakNet ? 7500 : 5000)) => {
+    const cleanCol = String(colPath || "").replace(/^\/+|\/+$/g, "");
+    const cleanId = String(docId || "").trim();
+    if (!cleanCol) return Promise.resolve(false);
+    const body = JSON.stringify({ fields: toFsFields(payload) });
+    const url = cleanId
+      ? `${FS_BASE}/${cleanCol}/${encodeURIComponent(cleanId)}`
+      : `${FS_BASE}/${cleanCol}`;
+    const method = cleanId ? "PATCH" : "POST";
+    return fastFetch(url, { method, headers: { "Content-Type": "application/json" }, body }, ms).then(res => Boolean(res && res.name));
+  };
+  window.__aslHeartbeatPatchRest = (uid, roomId, roomName, rtcSessionId, nowMs) => {
+    if (!uid) return Promise.resolve(false);
+    const fields = toFsFields({
+      isOnline: true,
+      roomId: String(roomId || "main"),
+      roomName: String(roomName || "الغرفة الرئيسية"),
+      rtcSessionId: String(rtcSessionId || ""),
+      lastSeenAtMs: Number(nowMs || Date.now()),
+      lastSeen: { __fsServerTs: true }
+    });
+    const mask = "updateMask.fieldPaths=isOnline&updateMask.fieldPaths=roomId&updateMask.fieldPaths=roomName&updateMask.fieldPaths=rtcSessionId&updateMask.fieldPaths=lastSeenAtMs&updateMask.fieldPaths=lastSeen";
+    return fastFetch(`${FS_BASE}/asl_presence/${encodeURIComponent(uid)}?${mask}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields })
+    }, isWeakNet ? 7000 : 4800).then(res => Boolean(res && res.name));
   };
 
   const msgSortMs = m => (m?.createdAt?.toMillis ? m.createdAt.toMillis() : Number(m?.createdAtMs || 0));
@@ -6122,7 +6288,7 @@ button.prof-stat-pill{cursor:pointer}
   };
 
   // د) جلب إعدادات الاستايل الخفيفة + خلفيات الزوار والدخول فوراً بالتوازي دون أي تأخير
-  const styleMaskParams = "?mask.fieldPaths=barsColor&mask.fieldPaths=chatAccent&mask.fieldPaths=bottomCenterIconBg&mask.fieldPaths=barStyles&mask.fieldPaths=allowGuests&mask.fieldPaths=allowMembers&mask.fieldPaths=allowRegister&mask.fieldPaths=linkPermissions";
+  const styleMaskParams = "?mask.fieldPaths=barsColor&mask.fieldPaths=chatAccent&mask.fieldPaths=bottomCenterIconBg&mask.fieldPaths=barStyles&mask.fieldPaths=allowGuests&mask.fieldPaths=allowMembers&mask.fieldPaths=allowRegister&mask.fieldPaths=linkPermissions&mask.fieldPaths=customRankTitles";
   const visitorVisualsMaskParams = "?mask.fieldPaths=visitorMaleBg&mask.fieldPaths=visitorFemaleBg";
   const loginVisualsMaskParams = "?mask.fieldPaths=loginBg&mask.fieldPaths=loginTopHero&mask.fieldPaths=loginIcon";
   const persistSiteLite = d => {
@@ -6317,6 +6483,37 @@ window._activeStoryGroupIdx = 0;
 window._activeStorySubIdx = 0;
 window._activeStoryIndex = 0;
 window._storyBgChoice = "linear-gradient(135deg,#7e22ce,#db2777)";
+
+const DEFAULT_RANK_TITLES = Object.fromEntries(RANKS.map(r => [Number(r.id), String(r.title)]));
+window.applyCustomRankTitles = map => {
+  const m = (map && typeof map === "object") ? map : {};
+  window._customRankTitles = { ...m };
+  RANKS.forEach(r => {
+    const custom = String(m[String(r.id)] ?? m[r.id] ?? "").trim();
+    r.title = custom ? custom.slice(0, 32) : (DEFAULT_RANK_TITLES[r.id] || r.title);
+  });
+  try {
+    if (typeof schedulePresenceUIUpdate === "function" && window._aslStartedUid) schedulePresenceUIUpdate();
+    if (typeof scheduleChatFullRefresh === "function" && window._aslStartedUid) scheduleChatFullRefresh();
+    if (typeof renderRoomsFromPresence === "function" && window._aslStartedUid) renderRoomsFromPresence();
+    if (selectedUser && document.getElementById("profile-modal") && !document.getElementById("profile-modal").classList.contains("hidden")) {
+      const rObj = RANKS.find(x => x.id === Number(selectedUser.rankId)) || RANKS[19];
+      const rankEl = document.getElementById("prof-rank-display");
+      if (rankEl && rObj) {
+        const textSpan = rankEl.querySelector("span:not(.owner-badge-flame)");
+        if (textSpan) textSpan.textContent = rObj.title;
+      }
+    }
+  } catch {}
+};
+if (window.__aslPrefetched?.siteSettings?.customRankTitles || window._customRankTitles) {
+  window.applyCustomRankTitles(window.__aslPrefetched?.siteSettings?.customRankTitles || window._customRankTitles);
+}
+window.openMyOwnProfile = () => {
+  try { closeModal("icon-menu-modal"); } catch {}
+  if (currentUser) openProfile(currentUser);
+  else toast("يرجى تسجيل الدخول أولاً");
+};
 
 const sessionKey = "asl_user_session_v1";
 const $ = id => document.getElementById(id);
@@ -6559,6 +6756,7 @@ function compactSessionUser(u) {
   return copy;
 }
 function saveSessionUser(u) {
+  try { window.currentUser = u || currentUser || null; } catch {}
   if (u && u.uid) saveSelfMediaToIdb(u).catch(() => {});
   const compact = compactSessionUser(u);
   if (!compact || !compact.uid || !compact.name) return;
@@ -6580,6 +6778,7 @@ function saveSessionUser(u) {
   document.documentElement.classList.add("asl-logged-in");
 }
 function clearSessionUser() {
+  try { window.currentUser = null; } catch {}
   try { localStorage.removeItem(sessionKey); } catch {}
   try { sessionStorage.removeItem(sessionKey); } catch {}
   document.documentElement.classList.remove("asl-logged-in");
@@ -7667,10 +7866,123 @@ function handleDeletedAccount() {
   location.reload();
 }
 
+function sanitizeHoldKey(val) {
+  return String(val || "").trim().replace(/[^A-Za-z0-9_.\-]/g, "_").slice(0, 80);
+}
+function getDeviceHoldDocIds(uid, devId, devSig) {
+  const ids = [];
+  const cleanUid = String(uid || "").trim();
+  const cleanDev = String(devId || "").trim();
+  const cleanSig = String(devSig || "").trim();
+  if (cleanUid && !cleanUid.startsWith("guest_") && !cleanUid.startsWith("vguest_")) {
+    ids.push("uid_" + sanitizeHoldKey(cleanUid));
+  }
+  if (cleanDev) ids.push("dev_" + sanitizeHoldKey(cleanDev));
+  if (cleanSig) ids.push("sig_" + sanitizeHoldKey(cleanSig));
+  return [...new Set(ids)];
+}
+window.isLockedRoomHoldActive = () => {
+  const h = window._aslActiveLockedRoomHold;
+  return Boolean(h && h.lockedHold === true && h.roomId && !isAnyOwner(currentUser));
+};
+window.clearDeviceLockedRoomHoldForUser = async (targetObj = null) => {
+  const t = targetObj || currentUser || {};
+  const isSelf = !targetObj || (currentUser && (
+    (t.uid && String(t.uid) === String(currentUser.uid)) ||
+    (t.deviceId && String(t.deviceId) === String(currentUser.deviceId || getMyDeviceId())) ||
+    (t.deviceSig && String(t.deviceSig) === String(currentUser.deviceSig || getMyDeviceSig()))
+  ));
+  if (isSelf) {
+    window._aslActiveLockedRoomHold = null;
+    try { localStorage.removeItem("asl_locked_room_hold_v1"); } catch {}
+  }
+  const nowMs = Date.now();
+  const ids = getDeviceHoldDocIds(t.uid, t.deviceId || (isSelf ? getMyDeviceId() : ""), t.deviceSig || (isSelf ? getMyDeviceSig() : ""));
+  const tasks = ids.map(hId => setDoc(doc(db, `${P}deviceRoomHolds`, hId), {
+    lockedHold: false, roomId: "", roomName: "", updatedAtMs: nowMs
+  }, { merge: true }).catch(() => {}));
+  if (t.uid && !String(t.uid).startsWith("vguest_")) {
+    tasks.push(setDoc(doc(db, `${P}accountActions`, String(t.uid)), {
+      lockedRoomHold: null
+    }, { merge: true }).catch(() => {}));
+  }
+  await Promise.allSettled(tasks);
+};
+window.checkDeviceLockedRoomHold = async (overrideUser = null) => {
+  const u = overrideUser || currentUser;
+  if (!u || isAnyOwner(u)) {
+    window._aslActiveLockedRoomHold = null;
+    try { localStorage.removeItem("asl_locked_room_hold_v1"); } catch {}
+    return null;
+  }
+  let cachedHold = null;
+  try {
+    const raw = localStorage.getItem("asl_locked_room_hold_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.lockedHold === true && parsed.roomId) cachedHold = parsed;
+    }
+  } catch {}
+  const devId = u.deviceId || getMyDeviceId();
+  const devSig = u.deviceSig || getMyDeviceSig();
+  const ids = getDeviceHoldDocIds(u.uid, devId, devSig);
+  const reads = ids.map(hId => getDoc(doc(db, `${P}deviceRoomHolds`, hId)).then(s => s.exists() ? s.data() : null).catch(() => null));
+  if (u.uid && !String(u.uid).startsWith("vguest_")) {
+    reads.push(getDoc(doc(db, `${P}accountActions`, String(u.uid))).then(s => s.exists() ? (s.data()?.lockedRoomHold || null) : null).catch(() => null));
+  }
+  let bestHold = null;
+  try {
+    const results = await Promise.race([
+      Promise.all(reads),
+      new Promise(res => setTimeout(() => res(null), 2200))
+    ]);
+    if (Array.isArray(results)) {
+      results.forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const ts = Number(item.updatedAtMs || 0);
+        if (!bestHold || ts >= Number(bestHold.updatedAtMs || 0)) bestHold = item;
+      });
+    }
+  } catch {}
+  if (!bestHold) bestHold = cachedHold;
+  if (!bestHold || bestHold.lockedHold !== true || !bestHold.roomId) {
+    if (bestHold && bestHold.lockedHold === false) {
+      window._aslActiveLockedRoomHold = null;
+      try { localStorage.removeItem("asl_locked_room_hold_v1"); } catch {}
+    }
+    return null;
+  }
+  const heldRoomId = String(bestHold.roomId);
+  let roomObj = (window._roomsCache || []).find(r => r && String(r.id) === heldRoomId) || null;
+  if (!roomObj) {
+    try {
+      const rs = await Promise.race([
+        getDoc(doc(db, `${P}rooms`, heldRoomId)),
+        new Promise(res => setTimeout(() => res(null), 1600))
+      ]);
+      if (rs && rs.exists()) roomObj = { id: rs.id, ...(rs.data() || {}) };
+    } catch {}
+  }
+  if (roomObj && roomObj.isLocked !== true) {
+    clearDeviceLockedRoomHoldForUser(u).catch(() => {});
+    return null;
+  }
+  const finalHold = {
+    roomId: heldRoomId,
+    roomName: String(bestHold.roomName || roomObj?.name || heldRoomId),
+    lockedHold: true,
+    updatedAtMs: Number(bestHold.updatedAtMs || Date.now())
+  };
+  window._aslActiveLockedRoomHold = finalHold;
+  try { localStorage.setItem("asl_locked_room_hold_v1", JSON.stringify(finalHold)); } catch {}
+  return finalHold;
+};
+
 function listenAccountAction() {
   if (unsubAccountAction) unsubAccountAction();
   if (!currentUser?.uid) return;
   unsubAccountAction = onSnapshot(doc(db, `${P}accountActions`, String(currentUser.uid)), snap => {
+    if (!snap.metadata?.fromCache) window.__aslLastServerAckAt = Date.now();
     if (!snap.exists()) return;
     const d = snap.data() || {};
     if (d.deleted === true) {
@@ -7680,6 +7992,29 @@ function listenAccountAction() {
     }
     if (d.banned === true) showBanScreen();
     if (d.banned === false && $("ban-screen")) { $("ban-screen").remove(); location.reload(); }
+    if (!isAnyOwner(currentUser)) {
+      if (d.lockedRoomHold && d.lockedRoomHold.lockedHold === true && d.lockedRoomHold.roomId) {
+        const hRoomId = String(d.lockedRoomHold.roomId);
+        const hRoomName = String(d.lockedRoomHold.roomName || hRoomId);
+        const rmObj = (window._roomsCache || []).find(x => x && String(x.id) === hRoomId);
+        if (!rmObj || rmObj.isLocked === true) {
+          window._aslActiveLockedRoomHold = {
+            roomId: hRoomId,
+            roomName: hRoomName,
+            lockedHold: true,
+            updatedAtMs: Number(d.lockedRoomHold.updatedAtMs || Date.now())
+          };
+          try { localStorage.setItem("asl_locked_room_hold_v1", JSON.stringify(window._aslActiveLockedRoomHold)); } catch {}
+          if (String(currentRoomId || "") !== hRoomId) {
+            toast(`🔒 تم نقلك وتثبيتك في غرفة ${hRoomName}`);
+            selectRoom(hRoomName, hRoomId, { bypassLock: true, fromOwnerMove: true });
+          }
+        }
+      } else if (d.lockedRoomHold === null || (d.lockedRoomHold && d.lockedRoomHold.lockedHold === false)) {
+        window._aslActiveLockedRoomHold = null;
+        try { localStorage.removeItem("asl_locked_room_hold_v1"); } catch {}
+      }
+    }
     if (d.moveToRoomId && d.moveToken && String(d.moveToken) !== String(window._aslHandledMoveToken || "")) {
       const movedAt = Number(d.movedAtMs || 0);
       if (!movedAt || (Date.now() - movedAt) < 120000) {
@@ -7690,7 +8025,7 @@ function listenAccountAction() {
         setDoc(doc(db, `${P}accountActions`, String(currentUser.uid)), { moveToRoomId: "", moveToRoomName: "", moveToken: "" }, { merge: true }).catch(() => {});
         if (destId && destId !== String(currentRoomId || "")) {
           toast(`🚪 تم نقلك إلى غرفة ${destName}${mover ? " بواسطة " + mover : ""}`);
-          selectRoom(destName, destId, { bypassLock: true });
+          selectRoom(destName, destId, { bypassLock: true, fromOwnerMove: true });
         }
       }
     }
@@ -7731,7 +8066,18 @@ function mergeFetchedUserSafe(cached, incoming, fallbackName, isFullFetch) {
 
   if (!allowOverwrite) {
     const maxNum = (a, b, fb = 0) => Math.max(Number(a || fb) || fb, Number(b || fb) || fb);
-    merged.level = maxNum(base.level, data.level, 1);
+    const baseLvlTs = Number(base.levelUpdatedAt || 0);
+    const dataLvlTs = Number(data.levelUpdatedAt || 0);
+    if (dataLvlTs > baseLvlTs && data.level !== undefined) {
+      merged.level = Math.max(1, Number(data.level) || 1);
+      merged.levelUpdatedAt = dataLvlTs;
+    } else if (baseLvlTs > dataLvlTs && base.level !== undefined) {
+      merged.level = Math.max(1, Number(base.level) || 1);
+      merged.levelUpdatedAt = baseLvlTs;
+    } else {
+      merged.level = maxNum(base.level, data.level, 1);
+      if (dataLvlTs || baseLvlTs) merged.levelUpdatedAt = Math.max(baseLvlTs, dataLvlTs);
+    }
     if (isPrimaryOwner(merged)) merged.level = Math.max(2500, merged.level);
     const baseLikeTs = Number(base.likesUpdatedAt || 0);
     const dataLikeTs = Number(data.likesUpdatedAt || 0);
@@ -8164,7 +8510,7 @@ function isPresenceActiveNow(p) {
   if (currentUser?.uid && String(p.uid) === String(currentUser.uid)) return true;
   if (p.isContestBot) return true;
   const lastMs = toMillisSafe(p.lastSeenAtMs) || toMillisSafe(p.lastSeen);
-  if (lastMs > 0 && (Date.now() - lastMs) > 150000) return false;
+  if (lastMs > 0 && (Date.now() - lastMs) > 240000) return false;
   return true;
 }
 
@@ -8354,17 +8700,36 @@ async function createPresence() {
 }
 
 async function heartbeatPresence() {
-  if (!currentUser?.uid) return;
+  if (!currentUser?.uid || window._aslLoggingOut) return;
   const nowMs = Date.now();
   const ref = doc(db, `${P}presence`, currentUser.uid);
   const patch = { isOnline: true, roomId: currentRoomId, roomName: currentRoomName, rtcSessionId: MY_RTC_SESSION_ID, lastSeen: serverTimestamp(), lastSeenAtMs: nowMs };
   const cached = presenceCache.get(String(currentUser.uid));
   if (cached) {
+    cached.isOnline = true;
     cached.lastSeenAtMs = nowMs;
     cached.lastSeen = { seconds: Math.floor(nowMs / 1000) };
   }
-  try { await updateDoc(ref, patch); }
-  catch { createPresence().catch(() => {}); }
+  const t0 = Date.now();
+  try {
+    await Promise.race([
+      updateDoc(ref, patch),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("hb-timeout")), 7000))
+    ]);
+    window.__aslLastServerAckAt = Date.now();
+    window.__aslRecordNetLatency?.(Date.now() - t0, true);
+  } catch {
+    try {
+      const restOk = await window.__aslHeartbeatPatchRest?.(currentUser.uid, currentRoomId, currentRoomName, MY_RTC_SESSION_ID, nowMs);
+      if (restOk) {
+        window.__aslLastServerAckAt = Date.now();
+      } else {
+        createPresence().catch(() => {});
+      }
+    } catch {
+      createPresence().catch(() => {});
+    }
+  }
 }
 
 async function stopPresence() {
@@ -8409,10 +8774,11 @@ async function stopPresence() {
 }
 
 window.addEventListener("beforeunload", () => { sendOfflineKeepaliveRest(); stopPresence(); });
-window.addEventListener("pagehide", () => { sendOfflineKeepaliveRest(); stopPresence(); });
 document.addEventListener("visibilitychange", () => {
+  const hidden = document.visibilityState === "hidden";
+  document.documentElement.classList.toggle("asl-page-hidden", hidden);
   if (!currentUser?.uid) return;
-  if (document.visibilityState === "visible") {
+  if (!hidden) {
     window._aslSentOfflineBeaconAt = 0;
     heartbeatPresence();
   }
@@ -8711,6 +9077,22 @@ async function login() {
       window._aslStartedUid = null;
     }
     if (currentUser.isBanned) { showBanScreen(); return; }
+    window.currentUser = currentUser;
+    if (!isAnyOwner(currentUser)) {
+      const activeHold = await Promise.race([
+        window.checkDeviceLockedRoomHold(currentUser),
+        new Promise(res => setTimeout(() => res(window._aslActiveLockedRoomHold || null), 1600))
+      ]).catch(() => null);
+      if (activeHold && activeHold.lockedHold === true && activeHold.roomId) {
+        currentRoomId = String(activeHold.roomId);
+        currentRoomName = String(activeHold.roomName || activeHold.roomId);
+        try {
+          localStorage.setItem("asl_active_room", currentRoomId);
+          localStorage.setItem("asl_active_room_name", currentRoomName);
+        } catch {}
+        window.__aslTriggerPrefetch?.(currentRoomId);
+      }
+    }
     if ($("login-status-input")) $("login-status-input").value = "";
     users.set(currentUser.name, { ...currentUser });
     document.documentElement.classList.add("asl-logged-in");
@@ -8894,6 +9276,7 @@ window.registerMember = async () => {
       users.delete(oldNameBeforeUpgrade);
     }
     currentUser = u;
+    window.currentUser = u;
     document.documentElement.classList.add("asl-logged-in");
     saveSessionUser(currentUser);
     closeModal("register-modal");
@@ -9134,7 +9517,9 @@ async function endDirectCall(updateRemote=true){
 window.endDirectCall=()=>endDirectCall(true);
 
 window.ensureLightUsersDirectory = async (forceRefresh = false) => {
+  const nowTs = Date.now();
   if (window._aslLightUsersLoaded && !forceRefresh) return true;
+  if (forceRefresh && window._aslLightUsersLoadedAt && (nowTs - window._aslLightUsersLoadedAt < 20000)) return true;
   if (window._aslLightUsersPromise) return window._aslLightUsersPromise;
   const fsRest = "https://firestore.googleapis.com/v1/projects/hassouni-chat-51234/databases/(default)/documents";
   const parseRestDoc = docObj => {
@@ -9159,13 +9544,18 @@ window.ensureLightUsersDirectory = async (forceRefresh = false) => {
     Object.entries(f).forEach(([k, val]) => { out[k] = readVal(val); });
     return out;
   };
+  const dirAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const dirTimer = dirAbort ? setTimeout(() => { try { dirAbort.abort(); } catch {} }, 8000) : null;
+  const dirT0 = Date.now();
+  const dirLimit = window.__aslIsWeakNet ? 120 : 200;
   window._aslLightUsersPromise = fetch(`${fsRest}:runQuery`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    ...(dirAbort ? { signal: dirAbort.signal } : {}),
     body: JSON.stringify({
       structuredQuery: {
         from: [{ collectionId: `${P}usersByName` }],
-        limit: 250,
+        limit: dirLimit,
         select: {
           fields: [
             "uid","name","nameHistory","avatar","hasCustomAvatar","hasCustomCover","hasCustomProfileBg",
@@ -9177,7 +9567,11 @@ window.ensureLightUsersDirectory = async (forceRefresh = false) => {
         }
       }
     })
-  }).then(r => r.ok ? r.json() : null).then(arr => {
+  }).then(r => {
+    if (dirTimer) clearTimeout(dirTimer);
+    window.__aslRecordNetLatency?.(Date.now() - dirT0, Boolean(r && r.ok));
+    return r.ok ? r.json() : null;
+  }).then(arr => {
     if (!Array.isArray(arr)) return false;
     let refreshedVisuals = false;
     arr.forEach(item => {
@@ -9204,12 +9598,17 @@ window.ensureLightUsersDirectory = async (forceRefresh = false) => {
       }
     });
     window._aslLightUsersLoaded = true;
+    window._aslLightUsersLoadedAt = Date.now();
     if (refreshedVisuals) {
       if (typeof schedulePresenceUIUpdate === "function") schedulePresenceUIUpdate();
       if (typeof scheduleChatFullRefresh === "function") scheduleChatFullRefresh();
     }
     return true;
-  }).catch(() => false).finally(() => {
+  }).catch(() => {
+    if (dirTimer) clearTimeout(dirTimer);
+    window.__aslRecordNetLatency?.(Date.now() - dirT0, false);
+    return false;
+  }).finally(() => {
     window._aslLightUsersPromise = null;
   });
   return window._aslLightUsersPromise;
@@ -9226,6 +9625,7 @@ window.schedulePrewarmProfiles = (delayMs = 900, extraNames = []) => {
 };
 window.prewarmOnlineProfilesMedia = (extraNames = []) => {
   if (_prewarmProfilesBusy) return;
+  if (window.__aslIsWeakNet && (!Array.isArray(extraNames) || !extraNames.length)) return;
   if (!window.__aslEntrySettled && (!Array.isArray(extraNames) || !extraNames.length)) {
     window.schedulePrewarmProfiles(950);
     return;
@@ -9314,8 +9714,27 @@ async function startApp() {
   if (!currentUser) return;
   window._aslLoggingOut = false;
   window.__aslEntrySettled = false;
-  window.__aslLiveRoomId = currentRoomId;
   currentUser = normalizeRankForUser(currentUser);
+  window.currentUser = currentUser;
+  if (!isAnyOwner(currentUser)) {
+    try {
+      const rawHold = localStorage.getItem("asl_locked_room_hold_v1");
+      if (rawHold) {
+        const parsedHold = JSON.parse(rawHold);
+        if (parsedHold && parsedHold.lockedHold === true && parsedHold.roomId) {
+          window._aslActiveLockedRoomHold = parsedHold;
+          currentRoomId = String(parsedHold.roomId);
+          currentRoomName = String(parsedHold.roomName || parsedHold.roomId);
+          localStorage.setItem("asl_active_room", currentRoomId);
+          localStorage.setItem("asl_active_room_name", currentRoomName);
+        }
+      }
+    } catch {}
+  } else {
+    window._aslActiveLockedRoomHold = null;
+    try { localStorage.removeItem("asl_locked_room_hold_v1"); } catch {}
+  }
+  window.__aslLiveRoomId = currentRoomId;
   if (currentUser.name) users.set(currentUser.name, { ...(users.get(currentUser.name) || {}), ...currentUser });
   const appUid = String(currentUser.uid || "");
   if (window._aslStartedUid === appUid) return;
@@ -9430,7 +9849,15 @@ async function startApp() {
   }, Math.round(220 * delayScale));
 
   if (!window._presenceHeartbeatTimer) {
-    window._presenceHeartbeatTimer = setInterval(heartbeatPresence, isWeakNet ? 55000 : 45000);
+    window._presenceHeartbeatTimer = setInterval(heartbeatPresence, isWeakNet ? 38000 : 42000);
+  }
+  if (!isAnyOwner(currentUser)) {
+    window.checkDeviceLockedRoomHold?.(currentUser).then(hold => {
+      if (!currentUser || String(currentUser.uid) !== appUid) return;
+      if (hold && hold.lockedHold === true && hold.roomId && String(hold.roomId) !== String(currentRoomId || "")) {
+        selectRoom(hold.roomName || hold.roomId, hold.roomId, { bypassLock: true, fromOwnerMove: true });
+      }
+    }).catch(() => {});
   }
 
   updateVisitorPermissionsUI();
@@ -9445,6 +9872,7 @@ async function startApp() {
       if (!currentUser || String(currentUser.uid) !== appUid) return;
       getDoc(doc(db, `${P}rooms`, currentRoomId)).then(async snap => {
         if (!currentUser || String(currentUser.uid) !== appUid) return;
+        if (isLockedRoomHoldActive() && String(window._aslActiveLockedRoomHold?.roomId || "") === String(currentRoomId || "")) return;
         if (snap.exists() && snap.data()?.isLocked === true) {
           const allRoomsSnap = await getDocs(collection(db, `${P}rooms`)).catch(() => null);
           const list = [];
@@ -9507,11 +9935,12 @@ if (!window._aslResumeSyncBound) {
     if (!currentUser?.uid || !window._aslStartedUid) return;
     const now = Date.now();
     const awayMs = _aslLastHiddenAt ? (now - _aslLastHiddenAt) : 0;
-    if (reason === "focus" && !_aslLastHiddenAt && (now - _aslLastResumeSyncAt < 8000)) return;
-    if (reason !== "online" && awayMs > 0 && awayMs < 1500) return;
-    if (now - _aslLastResumeSyncAt < 1800) return;
+    if (reason === "focus" && (!_aslLastHiddenAt || awayMs < 12000) && (now - _aslLastResumeSyncAt < 15000)) return;
+    if (reason !== "online" && awayMs > 0 && awayMs < 2500) return;
+    if (reason !== "online" && (now - _aslLastResumeSyncAt < 3500)) return;
     _aslLastResumeSyncAt = now;
     _aslLastHiddenAt = 0;
+    if (reason === "online") window.__aslHideNetBanner?.();
     window.__aslFetchRoomMessagesRest?.(currentRoomId, true);
     window.__aslFetchPresenceRest?.();
     window.__aslFetchRoomSettingsRest?.(currentRoomId, true);
@@ -9519,19 +9948,22 @@ if (!window._aslResumeSyncBound) {
     if (typeof heartbeatPresence === "function") heartbeatPresence();
     const pmOpen = Boolean($("private-chat-modal") && !$("private-chat-modal").classList.contains("hidden") && privatePairId);
     if (pmOpen) window.__aslFetchPrivateMessagesRest?.(privatePairId);
-    if (reason === "online" || awayMs >= 3500 || !awayMs) {
+    const ackAge = window.__aslLastServerAckAt ? (now - window.__aslLastServerAckAt) : 0;
+    const needReconnect = reason === "online" || awayMs >= 45000 || ackAge >= 65000;
+    if (needReconnect) {
       if (typeof listenMessages === "function") listenMessages(true);
       if (typeof listenPresence === "function") listenPresence();
       if (typeof listenRoomSettings === "function") listenRoomSettings();
       if (typeof listenRooms === "function") listenRooms();
       if (typeof listenMics === "function") listenMics();
+      if (typeof listenAccountAction === "function") listenAccountAction();
       if (typeof listenNotifications === "function") listenNotifications();
       if (typeof listenPrivateBadge === "function") listenPrivateBadge();
       if (pmOpen && typeof listenPrivate === "function") listenPrivate();
       if ($("private-inbox-modal") && !$("private-inbox-modal").classList.contains("hidden") && typeof openPrivateInbox === "function") {
         openPrivateInbox();
       }
-      if (reason === "online" || awayMs >= 20000) {
+      if (reason === "online" || awayMs >= 60000) {
         window.ensureLightUsersDirectory?.(true).catch(() => {});
       }
     }
@@ -9544,6 +9976,21 @@ if (!window._aslResumeSyncBound) {
   window.addEventListener("pageshow", () => triggerResumeSync("pageshow"));
   window.addEventListener("online", () => triggerResumeSync("online"));
   window.addEventListener("focus", () => triggerResumeSync("focus"));
+  if (!window._aslNetWatchdogTimer) {
+    window._aslNetWatchdogTimer = setInterval(() => {
+      if (!currentUser?.uid || !window._aslStartedUid) return;
+      if (document.visibilityState === "hidden") return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        window.__aslShowNetBanner?.("📡 انقطع الاتصال بالإنترنت — بانتظار عودة الشبكة دون إخراجك...", false);
+        return;
+      }
+      const ackAge = window.__aslLastServerAckAt ? (Date.now() - window.__aslLastServerAckAt) : 0;
+      if (ackAge > 90000) {
+        if (typeof heartbeatPresence === "function") heartbeatPresence();
+        if (ackAge > 120000) triggerResumeSync("online");
+      }
+    }, 25000);
+  }
 }
 
 let _prevUnreadPrivateIds = new Set();
@@ -9552,6 +9999,7 @@ function isPrivateModalOpenForPair(pairId) {
   const modal = $("private-chat-modal");
   return Boolean(modal && !modal.classList.contains("hidden") && privatePairId && pairId === privatePairId);
 }
+window.__aslPmLockServerCache = window.__aslPmLockServerCache || {};
 function listenPrivateBadge() {
   if (!currentUser?.uid) return;
   if (unsubPrivateBadge) unsubPrivateBadge();
@@ -9563,6 +10011,11 @@ function listenPrivateBadge() {
     const nextUnread = new Set();
     snap.forEach(d => {
       const t = d.data() || {};
+      if (t.isLocked === true && t.lockPinHash) {
+        window.__aslPmLockServerCache[d.id] = { locked: true, hash: String(t.lockPinHash), otherName: String(t.otherName || ""), updatedAt: Number(t.updatedAtMs || Date.now()) };
+      } else if (t.isLocked === false) {
+        window.__aslPmLockServerCache[d.id] = { locked: false, hash: "", cleared: true, updatedAt: Date.now() };
+      }
       if (t.unread === true) {
         if (isPrivateModalOpenForPair(d.id)) {
           setDoc(d.ref, { unread: false }, { merge: true }).catch(() => {});
@@ -10233,13 +10686,16 @@ function listenPresence() {
     window.__aslFetchPresenceRest?.();
   }, 3000);
 
-  // نتابع أحدث سجلات الحضور (حد أقصى 50 عضو لتخفيف استهلاك الإنترنت وتسريع الدخول).
-  unsubPresence = onSnapshot(query(collection(db, `${P}presence`), orderBy("lastSeenAtMs", "desc"), limit(50)), snap => {
+  // نتابع أحدث سجلات الحضور (بحد متكيف حسب سرعة الشبكة).
+  const presLimit = window.__aslIsWeakNet ? 35 : 50;
+  unsubPresence = onSnapshot(query(collection(db, `${P}presence`), orderBy("lastSeenAtMs", "desc"), limit(presLimit)), snap => {
     const isFromServer = !snap.metadata?.fromCache;
     let roomOnlineChanged = false;
     let rankUpdated = false;
     if (isFromServer) {
       window.__aslServerPresenceSynced = true;
+      window.__aslLastServerAckAt = Date.now();
+      window.__aslRecordNetLatency?.(120, true);
       clearInterval(window._aslPresenceRestFallbackTimer);
       const liveIds = new Set(snap.docs.map(d => d.id));
       for (const k of Array.from(presenceCache.keys())) {
@@ -11468,6 +11924,7 @@ function openProfile(u, isHydration = false) {
     window.switchProfileTab?.("info");
   }
 
+  const likesLvlBox = $("owner-likes-level-box");
   if (canManage) {
     $("owner-mod-actions-wrap").classList.toggle("hidden", isPrimaryOwner(selectedUser));
     let opts = [];
@@ -11479,6 +11936,16 @@ function openProfile(u, isHydration = false) {
     $("owner-rank-select").value = selectedUser.rankId || 20;
     $("owner-ban-btn").textContent = selectedUser.isBanned ? "فك الحظر" : "حظر";
     $("owner-ban-btn").style.background = selectedUser.isBanned ? "#10b981" : "#dc2626";
+    if (likesLvlBox) {
+      const showOwnerStats = isPrimaryOwner(currentUser);
+      likesLvlBox.classList.toggle("hidden", !showOwnerStats);
+      if (showOwnerStats) {
+        if ($("owner-edit-likes-val")) $("owner-edit-likes-val").value = String(profLikesVal);
+        if ($("owner-edit-level-val")) $("owner-edit-level-val").value = String(getUserDisplayLevel(selectedUser));
+      }
+    }
+  } else if (likesLvlBox) {
+    likesLvlBox.classList.add("hidden");
   }
 
   $("edit-name-input").value = selectedUser.name;
@@ -12585,6 +13052,69 @@ window.ownerGiftResources = async () => {
   $("owner-gift-gold").value = ""; $("owner-gift-points").value = ""; $("owner-gift-rubies").value = "";
 };
 
+window.nudgeOwnerStatInput = (inputId, delta) => {
+  const el = $(inputId);
+  if (!el) return;
+  const cur = Number(el.value) || 0;
+  el.value = String(Math.max(inputId === "owner-edit-level-val" ? 1 : 0, Math.floor(cur + Number(delta || 0))));
+};
+
+window.ownerUpdateLikesAndLevel = async () => {
+  if (!isPrimaryOwner(currentUser)) return toast("تعديل اللايكات والمستوى لصاحب الشات الرسمي فقط");
+  if (!selectedUser || !selectedUser.name) return;
+  const rawLikes = $("owner-edit-likes-val")?.value;
+  const rawLevel = $("owner-edit-level-val")?.value;
+  let nextLikes = Math.max(0, Math.floor(rawLikes !== "" && rawLikes !== undefined ? Number(rawLikes) : (Number(selectedUser.likes) || 0)));
+  let nextLevel = Math.max(1, Math.min(999999, Math.floor(rawLevel !== "" && rawLevel !== undefined ? Number(rawLevel) : getUserDisplayLevel(selectedUser))));
+  if (!Number.isFinite(nextLikes)) nextLikes = Number(selectedUser.likes) || 0;
+  if (!Number.isFinite(nextLevel)) nextLevel = getUserDisplayLevel(selectedUser);
+  if (isPrimaryOwner(selectedUser)) {
+    nextLikes = Math.max(1000, nextLikes);
+    nextLevel = Math.max(2500, nextLevel);
+  }
+  const nowMs = Date.now();
+  const patch = {
+    likes: nextLikes,
+    likesUpdatedAt: nowMs,
+    level: nextLevel,
+    levelUpdatedAt: nowMs,
+    profileUpdatedAt: nowMs
+  };
+  selectedUser = { ...selectedUser, ...patch };
+  if ($("prof-likes")) $("prof-likes").textContent = nextLikes;
+  if ($("prof-level-display")) $("prof-level-display").textContent = nextLevel;
+  if ($("owner-edit-likes-val")) $("owner-edit-likes-val").value = String(nextLikes);
+  if ($("owner-edit-level-val")) $("owner-edit-level-val").value = String(nextLevel);
+  const prevUser = users.get(selectedUser.name) || {};
+  users.set(selectedUser.name, { ...prevUser, ...patch });
+  window._aslFullProfileMem = window._aslFullProfileMem || {};
+  if (window._aslFullProfileMem[selectedUser.name]) {
+    window._aslFullProfileMem[selectedUser.name] = { ...window._aslFullProfileMem[selectedUser.name], ...patch };
+  }
+  if (selectedUser.uid && presenceCache.has(String(selectedUser.uid))) {
+    presenceCache.set(String(selectedUser.uid), { ...presenceCache.get(String(selectedUser.uid)), ...patch });
+  }
+  if (currentUser && (currentUser.name === selectedUser.name || (selectedUser.uid && String(currentUser.uid) === String(selectedUser.uid)))) {
+    currentUser = { ...currentUser, ...patch };
+    window.currentUser = currentUser;
+    saveSessionUser(currentUser);
+  }
+  schedulePresenceUIUpdate?.();
+  scheduleChatFullRefresh?.();
+  try {
+    const writes = [
+      setDoc(doc(db, `${P}usersByName`, selectedUser.name), patch, { merge: true })
+    ];
+    if (selectedUser.uid && !String(selectedUser.uid).startsWith("vguest_")) {
+      writes.push(setDoc(doc(db, `${P}presence`, String(selectedUser.uid)), patch, { merge: true }).catch(() => {}));
+    }
+    await Promise.all(writes);
+    toast(`✅ تم تحديث ${selectedUser.name}: ${nextLikes} لايك و مستوى ${nextLevel}`);
+  } catch (e) {
+    toast("تعذر حفظ التعديلات على السيرفر، تحقق من الاتصال");
+  }
+};
+
 window.ownerAction = async type => {
   if (!selectedUser || !canManageUser(selectedUser)) return;
   const name = selectedUser.name, uid = selectedUser.uid || name;
@@ -13130,9 +13660,9 @@ function isPeerActivelyNegotiating(uid, pc) {
   const conn = pc.connectionState;
   const ice = pc.iceConnectionState;
   if (conn === "connected" || ice === "connected" || ice === "completed") return true;
-  if (age < 5500 && conn !== "failed" && conn !== "closed") return true;
-  if (pc.signalingState !== "stable" && age < 6000) return true;
-  if ((conn === "connecting" || ice === "checking") && age < 8000) return true;
+  if (age < 10500 && conn !== "failed" && conn !== "closed") return true;
+  if (pc.signalingState !== "stable" && age < 11000) return true;
+  if ((conn === "connecting" || ice === "checking") && age < 14000) return true;
   return false;
 }
 
@@ -13179,7 +13709,7 @@ function scheduleListenerRecovery() {
         requestOfferFromSpeaker(uid, sp.rtcSessionId || "", true);
       }
     });
-  }, 1100);
+  }, 1600);
 
   if (!listenerWatchdogInterval) {
     listenerWatchdogInterval = setInterval(() => {
@@ -13205,7 +13735,7 @@ function scheduleListenerRecovery() {
           requestOfferFromSpeaker(uid, sp.rtcSessionId || "", false);
         }
       });
-    }, 4000);
+    }, 6500);
   }
 }
 
@@ -14100,16 +14630,20 @@ async function fetchYoutubeDurationsBatch(ids) {
   const out = new Map();
   const clean = (ids || []).filter(id => /^[A-Za-z0-9_-]{11}$/.test(String(id)));
   if (!clean.length || !ASL_YOUTUBE_API_KEY) return out;
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch {} }, 2200) : null;
   try {
     const params = new URLSearchParams({ part: "contentDetails", id: clean.slice(0, 15).join(","), key: ASL_YOUTUBE_API_KEY });
-    const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params.toString()}`);
+    const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params.toString()}`, ctrl ? { signal: ctrl.signal } : undefined);
     if (!res.ok) return out;
     const data = await res.json();
     (data.items || []).forEach(it => {
       const sec = parseIsoDurationSeconds(it.contentDetails?.duration);
       if (it.id && sec > 0) out.set(it.id, sec);
     });
-  } catch {}
+  } catch {} finally {
+    if (timer) clearTimeout(timer);
+  }
   return out;
 }
 
@@ -14285,6 +14819,16 @@ function renderYoutubeSearchResults(items) {
   });
 }
 
+window._ytSearchCache = window._ytSearchCache || new Map();
+function saveYtSearchCache(key, items) {
+  if (!key || !Array.isArray(items) || !items.length) return;
+  if (window._ytSearchCache.size >= 25) {
+    const firstKey = window._ytSearchCache.keys().next().value;
+    if (firstKey !== undefined) window._ytSearchCache.delete(firstKey);
+  }
+  window._ytSearchCache.set(key, { ts: Date.now(), items });
+}
+
 async function searchYoutubeWithoutKey(queryText) {
   const instances = [
     "https://inv.nadeko.net",
@@ -14292,25 +14836,24 @@ async function searchYoutubeWithoutKey(queryText) {
     "https://yt.chocolatemoo53.com",
     "https://invidious.tiekoetter.com"
   ];
-  let lastError = "تعذر الوصول إلى خوادم البحث";
-  for (const base of instances) {
+  const controllers = [];
+  const tasks = instances.map(base => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5500);
-    try {
-      const url = `${base}/api/v1/search?${new URLSearchParams({ q: queryText, type: "video", region: "YE", hl: "ar" })}`;
-      const response = await fetch(url, { method: "GET", mode: "cors", signal: controller.signal, headers: { "Accept": "application/json" } });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      const videos = Array.isArray(data) ? data.filter(x => x.type === "video" && x.videoId) : [];
-      if (videos.length) return videos;
-      lastError = "لم يُرجع الخادم نتائج فيديو";
-    } catch (e) {
-      lastError = e?.name === "AbortError" ? "انتهت مهلة خادم البحث" : (e?.message || "تعذر الاتصال بخادم البحث");
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-  throw new Error(lastError);
+    controllers.push(controller);
+    const timer = setTimeout(() => { try { controller.abort(); } catch {} }, 5500);
+    const url = `${base}/api/v1/search?${new URLSearchParams({ q: queryText, type: "video", region: "YE", hl: "ar" })}`;
+    return fetch(url, { method: "GET", mode: "cors", signal: controller.signal, headers: { "Accept": "application/json" } })
+      .then(async response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const videos = Array.isArray(data) ? data.filter(x => x.type === "video" && x.videoId) : [];
+        if (!videos.length) throw new Error("empty");
+        controllers.forEach(c => { if (c !== controller) { try { c.abort(); } catch {} } });
+        return videos;
+      })
+      .finally(() => clearTimeout(timer));
+  });
+  return Promise.any(tasks);
 }
 
 window.executeRealYouTubeSearch = async () => {
@@ -14336,27 +14879,44 @@ window.executeRealYouTubeSearch = async () => {
     return;
   }
 
+  const cacheKey = queryText.toLowerCase();
+  const cachedEntry = window._ytSearchCache.get(cacheKey);
+  if (cachedEntry && (Date.now() - cachedEntry.ts < 900000) && cachedEntry.items?.length) {
+    renderYoutubeSearchResults(cachedEntry.items);
+    return;
+  }
+
   resultsBox.innerHTML = `<div style="text-align:center;padding:20px;color:#ffd54a;font-size:.8rem">🎵 جارٍ البحث عن النتائج في يوتيوب...</div>`;
 
   if (ASL_YOUTUBE_API_KEY) {
+    const ytCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const ytTimer = ytCtrl ? setTimeout(() => { try { ytCtrl.abort(); } catch {} }, window.__aslIsWeakNet ? 5500 : 3800) : null;
     try {
       const params = new URLSearchParams({ part: "snippet", type: "video", videoEmbeddable: "true", maxResults: "10", q: queryText, key: ASL_YOUTUBE_API_KEY, regionCode: "YE", relevanceLanguage: "ar", safeSearch: "moderate" });
-      const response = await fetch(`https://www.googleapis.com/youtube/v3/search?${params.toString()}`);
+      const response = await fetch(`https://www.googleapis.com/youtube/v3/search?${params.toString()}`, ytCtrl ? { signal: ytCtrl.signal } : undefined);
       const data = await response.json();
+      if (ytTimer) clearTimeout(ytTimer);
       if (response.ok && Array.isArray(data.items) && data.items.length) {
-        const durs = await fetchYoutubeDurationsBatch(data.items.map(it => it.id?.videoId));
-        data.items.forEach(it => {
-          const vid = it.id?.videoId;
-          if (vid && durs.has(vid)) it.durationSeconds = durs.get(vid);
-        });
+        saveYtSearchCache(cacheKey, data.items);
         renderYoutubeSearchResults(data.items);
+        fetchYoutubeDurationsBatch(data.items.map(it => it.id?.videoId)).then(durs => {
+          if (!durs.size) return;
+          data.items.forEach(it => {
+            const vid = it.id?.videoId;
+            if (vid && durs.has(vid)) it.durationSeconds = durs.get(vid);
+          });
+        }).catch(() => {});
         return;
       }
-    } catch (e) { console.warn("YouTube API v3 error, trying fallback", e); }
+    } catch (e) {
+      if (ytTimer) clearTimeout(ytTimer);
+      console.warn("YouTube API v3 error, trying fallback", e);
+    }
   }
 
   try {
     const results = await searchYoutubeWithoutKey(queryText);
+    saveYtSearchCache(cacheKey, results);
     renderYoutubeSearchResults(results);
     return;
   } catch (publicSearchError) {
@@ -14587,7 +15147,11 @@ window.sendMessage = async () => {
     createdAt: serverTimestamp()
   };
 
-  const pendingId = "pending-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  const newMsgRef = doc(collection(db, `${P}roomMessages`));
+  const pendingId = newMsgRef.id;
+  const msgRoomId = String(currentRoomId || "main");
+  if (!window.__aslLiveMsgsByRoom.has(msgRoomId)) window.__aslLiveMsgsByRoom.set(msgRoomId, new Map());
+  window.__aslLiveMsgsByRoom.get(msgRoomId).set(pendingId, { id: pendingId, ...payload, createdAt: null, __isLocalPending: true });
   const chatArea = $("chat-area");
   if (chatArea) {
     chatArea.insertAdjacentHTML("beforeend", renderMessageHtml(pendingId, payload));
@@ -14595,22 +15159,34 @@ window.sendMessage = async () => {
   }
 
   try {
-    await addDoc(collection(db, `${P}roomMessages`), payload);
-    currentUser.messageCount = (Number(currentUser.messageCount) || 0) + 1;
-    recordInteractionLevelProgress(1, true);
-    setDoc(doc(db, `${P}rooms`, String(currentRoomId || "main")), {
-      name: currentRoomName || currentRoomId || "الغرفة الرئيسية",
-      messageCount: increment(1)
-    }, { merge: true }).catch(() => {});
-    if (Array.isArray(window._roomsCache)) {
-      const rm = window._roomsCache.find(x => x.id === currentRoomId);
-      if (rm) rm.messageCount = (Number(rm.messageCount) || 0) + 1;
-    }
-    if (isContestRoom()) checkContestAnswer(raw, currentUser.name);
+    const t0 = Date.now();
+    await Promise.race([
+      setDoc(newMsgRef, payload),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("msg-timeout")), 6500))
+    ]);
+    window.__aslLastServerAckAt = Date.now();
+    window.__aslRecordNetLatency?.(Date.now() - t0, true);
   } catch {
-    document.querySelector(`[data-id="${pendingId}"]`)?.remove();
-    toast("تعذر إرسال الرسالة، تحقق من الاتصال");
+    const restPayload = { ...payload, createdAt: { __fsServerTs: true } };
+    const restOk = await window.__aslFastWriteDocRest?.(`${P}roomMessages`, pendingId, restPayload, 7000).catch(() => false);
+    if (!restOk) {
+      window.__aslLiveMsgsByRoom.get(msgRoomId)?.delete(pendingId);
+      document.querySelector(`[data-id="${pendingId}"]`)?.remove();
+      toast("تعذر إرسال الرسالة، تحقق من الاتصال");
+      return;
+    }
   }
+  currentUser.messageCount = (Number(currentUser.messageCount) || 0) + 1;
+  recordInteractionLevelProgress(1, true);
+  setDoc(doc(db, `${P}rooms`, msgRoomId), {
+    name: currentRoomName || msgRoomId || "الغرفة الرئيسية",
+    messageCount: increment(1)
+  }, { merge: true }).catch(() => {});
+  if (Array.isArray(window._roomsCache)) {
+    const rm = window._roomsCache.find(x => x.id === msgRoomId);
+    if (rm) rm.messageCount = (Number(rm.messageCount) || 0) + 1;
+  }
+  if (isContestRoom()) checkContestAnswer(raw, currentUser.name);
 };
 
 function resolveMessageUser(m) {
@@ -15389,11 +15965,16 @@ function listenMessages(forceReconnect = false) {
   }
   let needReconnectPrune = Boolean(forceReconnect);
   window.__aslServerMsgsSynced = false;
-  const q = query(collection(db, `${P}roomMessages`), orderBy("createdAt", "desc"), limit(80));
+  const msgLimit = window.__aslIsWeakNet ? 50 : 75;
+  const q = query(collection(db, `${P}roomMessages`), orderBy("createdAt", "desc"), limit(msgLimit));
 
   unsubMessages = onSnapshot(q, snap => {
     const isFromServer = !snap.metadata?.fromCache;
-    if (isFromServer) window.__aslServerMsgsSynced = true;
+    if (isFromServer) {
+      window.__aslServerMsgsSynced = true;
+      window.__aslLastServerAckAt = Date.now();
+      window.__aslRecordNetLatency?.(120, true);
+    }
     const changes = snap.docChanges();
     let currentRoomAffected = !window.__aslInitialMsgsObserved || needReconnectPrune || changes.length === 0;
     let rankSyncedFromGift = false;
@@ -15635,6 +16216,242 @@ window.cancelQuote = () => {
 /* ==================== المحادثات الخاصة ==================== */
 function keyFor(a, b) { return [a, b].sort().map(x => String(x).replace(/[\/.#$[\]]/g, "_")).join("__"); }
 
+function hashPmPin(rawPin) {
+  const s = String(rawPin || "").trim() + "|asl_pm_pin_v1";
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193) >>> 0;
+    h2 = (Math.imul(h2 ^ (ch + i), 0x85ebca6b) >>> 0);
+  }
+  return "pmp_" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+}
+function getPmPinStorageKey() {
+  return "asl_pm_pins_v1_" + String(currentUser?.uid || "guest").trim();
+}
+function getPmPinMap() {
+  let local = {};
+  try {
+    const raw = localStorage.getItem(getPmPinStorageKey());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") local = parsed;
+    }
+  } catch {}
+  const srv = window.__aslPmLockServerCache || {};
+  Object.keys(srv).forEach(pid => {
+    const e = srv[pid];
+    if (!e) return;
+    if (e.cleared) delete local[pid];
+    else if (e.locked && e.hash) local[pid] = { locked: true, hash: String(e.hash), otherName: String(e.otherName || local[pid]?.otherName || ""), updatedAt: Number(e.updatedAt || Date.now()) };
+  });
+  return local;
+}
+function savePmPinMap(map) {
+  try { localStorage.setItem(getPmPinStorageKey(), JSON.stringify(map || {})); } catch {}
+}
+function setPmPinEntry(pairId, entryOrNull) {
+  if (!pairId) return;
+  const map = getPmPinMap();
+  window.__aslPmLockServerCache = window.__aslPmLockServerCache || {};
+  if (entryOrNull && entryOrNull.locked && entryOrNull.hash) {
+    map[pairId] = entryOrNull;
+    window.__aslPmLockServerCache[pairId] = { ...entryOrNull };
+  } else {
+    delete map[pairId];
+    window.__aslPmLockServerCache[pairId] = { locked: false, hash: "", cleared: true, updatedAt: Date.now() };
+  }
+  savePmPinMap(map);
+}
+
+let _pmPinModalCtx = null;
+window.closePmPinModal = () => {
+  _pmPinModalCtx = null;
+  if ($("pm-pin-input")) $("pm-pin-input").value = "";
+  if ($("pm-pin-error")) $("pm-pin-error").textContent = "";
+  closeModal("pm-pin-modal");
+};
+function openPmPinModal(ctx) {
+  _pmPinModalCtx = ctx || null;
+  const titleEl = $("pm-pin-modal-title");
+  const descEl = $("pm-pin-modal-desc");
+  const inp = $("pm-pin-input");
+  const errEl = $("pm-pin-error");
+  if (errEl) errEl.textContent = "";
+  if (inp) inp.value = "";
+  const labelName = safe(ctx?.otherName || "هذه المحادثة");
+  if (ctx?.mode === "set") {
+    if (titleEl) titleEl.textContent = "🔒 قفل المحادثة برمز";
+    if (descEl) descEl.innerHTML = `أدخل رمزاً جديداً لقفل محادثتك مع <b>${labelName}</b> (3 أحرف أو أرقام على الأقل):`;
+    if (inp) inp.placeholder = "الرمز الجديد (3 أحرف/أرقام فأكثر)";
+  } else if (ctx?.mode === "remove") {
+    if (titleEl) titleEl.textContent = "🔓 إلغاء قفل المحادثة";
+    if (descEl) descEl.innerHTML = `أدخل الرمز الحالي لإلغاء قفل محادثة <b>${labelName}</b>:`;
+    if (inp) inp.placeholder = "أدخل الرمز الحالي";
+  } else if (ctx?.mode === "change_verify") {
+    if (titleEl) titleEl.textContent = "🔑 تغيير رمز المحادثة";
+    if (descEl) descEl.innerHTML = `أدخل الرمز الحالي لمحادثة <b>${labelName}</b> أولاً:`;
+    if (inp) inp.placeholder = "أدخل الرمز الحالي";
+  } else {
+    if (titleEl) titleEl.textContent = "🔒 محادثة محمية برمز";
+    if (descEl) descEl.innerHTML = `أدخل رمز المحادثة لفتح الدردشة مع <b>${labelName}</b>:`;
+    if (inp) inp.placeholder = "أدخل رمز القفل";
+  }
+  openModal("pm-pin-modal");
+  setTimeout(() => { try { inp?.focus(); } catch {} }, 60);
+}
+
+window.submitPmPinModal = async () => {
+  const ctx = _pmPinModalCtx;
+  if (!ctx || !currentUser?.uid) return;
+  const inp = $("pm-pin-input");
+  const errEl = $("pm-pin-error");
+  const raw = String(inp?.value || "").trim();
+  if (ctx.mode === "set") {
+    if (raw.length < 3) {
+      if (errEl) errEl.textContent = "⚠️ يجب أن لا يقل الرمز عن 3 أحرف أو أرقام";
+      inp?.focus();
+      return;
+    }
+    const hash = hashPmPin(raw);
+    const entry = { locked: true, hash, otherName: String(ctx.otherName || ""), updatedAt: Date.now() };
+    setPmPinEntry(ctx.pairId, entry);
+    setDoc(doc(db, `${P}privateInbox`, currentUser.uid, "threads", ctx.pairId), {
+      pairId: ctx.pairId,
+      isLocked: true,
+      lockPinHash: hash,
+      updatedAtMs: Date.now()
+    }, { merge: true }).catch(() => {});
+    window.closePmPinModal();
+    if ($("private-inbox-modal") && !$("private-inbox-modal").classList.contains("hidden")) {
+      window.openPrivateInbox?.();
+    }
+    toast("🔒 تم قفل المحادثة برمز بنجاح");
+    return;
+  }
+
+  if (!raw) {
+    if (errEl) errEl.textContent = "⚠️ أدخل رمز المحادثة أولاً";
+    inp?.focus();
+    return;
+  }
+  if (hashPmPin(raw) !== String(ctx.expectedHash || "")) {
+    if (errEl) errEl.textContent = "❌ الرمز غير صحيح، حاول مرة أخرى";
+    if (inp) { inp.value = ""; inp.focus(); }
+    return;
+  }
+
+  if (ctx.mode === "unlock") {
+    const onVerified = ctx.onVerified;
+    window.closePmPinModal();
+    if (typeof onVerified === "function") onVerified();
+  } else if (ctx.mode === "remove") {
+    setPmPinEntry(ctx.pairId, null);
+    setDoc(doc(db, `${P}privateInbox`, currentUser.uid, "threads", ctx.pairId), {
+      isLocked: false,
+      lockPinHash: "",
+      updatedAtMs: Date.now()
+    }, { merge: true }).catch(() => {});
+    window.closePmPinModal();
+    if ($("private-inbox-modal") && !$("private-inbox-modal").classList.contains("hidden")) {
+      window.openPrivateInbox?.();
+    }
+    toast("🔓 تم إلغاء قفل المحادثة بنجاح");
+  } else if (ctx.mode === "change_verify") {
+    openPmPinModal({ mode: "set", pairId: ctx.pairId, otherName: ctx.otherName });
+  }
+};
+
+async function checkPrivatePinBeforeOpen(pairId, otherName, onPass) {
+  if (!pairId || !currentUser?.uid) { onPass?.(); return; }
+  let entry = getPmPinMap()[pairId] || null;
+  if (!entry) {
+    try {
+      const snap = await Promise.race([
+        getDoc(doc(db, `${P}privateInbox`, currentUser.uid, "threads", pairId)),
+        new Promise(res => setTimeout(() => res(null), 750))
+      ]);
+      if (snap && snap.exists()) {
+        const d = snap.data() || {};
+        if (d.isLocked === true && d.lockPinHash) {
+          entry = { locked: true, hash: String(d.lockPinHash), otherName: String(d.otherName || otherName || ""), updatedAt: Number(d.updatedAtMs || Date.now()) };
+          setPmPinEntry(pairId, entry);
+        }
+      }
+    } catch {}
+  }
+  if (entry && entry.locked && entry.hash) {
+    openPmPinModal({
+      mode: "unlock",
+      pairId,
+      otherName: otherName || entry.otherName || "العضو",
+      expectedHash: entry.hash,
+      onVerified: onPass
+    });
+    return;
+  }
+  onPass?.();
+}
+
+window.openPrivateThreadMenu = (encPairId, encName, encUid) => {
+  let pairId = String(encPairId || ""), otherName = String(encName || ""), otherUid = String(encUid || "");
+  try { pairId = decodeURIComponent(pairId); } catch {}
+  try { otherName = decodeURIComponent(otherName); } catch {}
+  try { otherUid = decodeURIComponent(otherUid); } catch {}
+  const lockEntry = getPmPinMap()[pairId];
+  const isLocked = Boolean(lockEntry && lockEntry.locked && lockEntry.hash);
+  if ($("pm-thread-menu-title")) $("pm-thread-menu-title").textContent = `⋮ ${otherName || "خيارات المحادثة"}`;
+  const body = $("pm-thread-menu-body");
+  if (body) {
+    const pSlug = slug(pairId), nSlug = slug(otherName), uSlug = slug(otherUid);
+    body.innerHTML = `
+      ${isLocked
+        ? `<div class="menu-item" onclick="window.triggerPmPinFlow('${pSlug}','${nSlug}','change_verify')"><i class="fa-solid fa-key" style="color:#fbbf24"></i> تغيير رمز المحادثة</div>
+           <div class="menu-item" onclick="window.triggerPmPinFlow('${pSlug}','${nSlug}','remove')"><i class="fa-solid fa-lock-open" style="color:#34d399"></i> إلغاء قفل المحادثة</div>`
+        : `<div class="menu-item" onclick="window.triggerPmPinFlow('${pSlug}','${nSlug}','set')"><i class="fa-solid fa-lock" style="color:#fbbf24"></i> قفل المحادثة برمز</div>`
+      }
+      <div class="menu-item" onclick="closeModal('pm-thread-menu-modal');window.openPrivateByName('${nSlug}','${uSlug}')"><i class="fa-solid fa-comment-dots" style="color:#38bdf8"></i> فتح المحادثة</div>
+      <div class="menu-item" style="color:#fca5a5!important" onclick="window.deletePrivateInboxThread('${pSlug}','${nSlug}')"><i class="fa-solid fa-trash" style="color:#f87171"></i> حذف المحادثة من القائمة</div>
+    `;
+  }
+  openModal("pm-thread-menu-modal");
+};
+
+window.triggerPmPinFlow = (encPairId, encName, mode) => {
+  let pairId = String(encPairId || ""), otherName = String(encName || "");
+  try { pairId = decodeURIComponent(pairId); } catch {}
+  try { otherName = decodeURIComponent(otherName); } catch {}
+  closeModal("pm-thread-menu-modal");
+  const expectedHash = getPmPinMap()[pairId]?.hash || "";
+  if ((mode === "remove" || mode === "change_verify") && !expectedHash) {
+    return toast("هذه المحادثة غير مقفلة برمز حالياً");
+  }
+  openPmPinModal({ mode, pairId, otherName, expectedHash });
+};
+
+window.deletePrivateInboxThread = async (encPairId, encName) => {
+  let pairId = String(encPairId || ""), otherName = String(encName || "");
+  try { pairId = decodeURIComponent(pairId); } catch {}
+  try { otherName = decodeURIComponent(otherName); } catch {}
+  closeModal("pm-thread-menu-modal");
+  if (!pairId || !currentUser?.uid) return;
+  try {
+    setPmPinEntry(pairId, null);
+    try { _prevUnreadPrivateIds?.delete?.(pairId); } catch {}
+    document.querySelectorAll(`#private-inbox .pm-inbox-row[data-pair-id="${CSS?.escape ? CSS.escape(pairId) : pairId}"]`).forEach(el => el.remove());
+    const box = $("private-inbox");
+    if (box && !box.querySelector(".pm-inbox-row")) {
+      box.innerHTML = "<div style='text-align:center;padding:15px;color:#94a3b8'>لا توجد رسائل خاصة بعد.</div>";
+    }
+    await deleteDoc(doc(db, `${P}privateInbox`, currentUser.uid, "threads", pairId));
+    toast(`🗑️ تم حذف محادثة ${otherName || ""} من القائمة`);
+  } catch {
+    toast("تعذر حذف المحادثة من القائمة الآن");
+  }
+};
+
 window.openPrivateChatFromProfile = async () => {
   if (currentUser?.isVisitor) {
     return alert("🔒 المحادثة الخاصة متاحة للأعضاء المسجلين فقط — اضغط تسجيل VIP لإنشاء حسابك!");
@@ -15643,29 +16460,34 @@ window.openPrivateChatFromProfile = async () => {
   if (selectedUser.isVirtualRoomUser || String(selectedUser.uid || "").startsWith("vguest_")) {
     return toast("هذا الزائر متاح للعرض فقط — يمكنك مراسلة الأعضاء المسجلين");
   }
-  closeModal("profile-modal");
-  privateTarget = selectedUser;
-  const targetKey = String(privateTarget.uid || privateTarget.name);
-  privatePairId = keyFor(currentUser.uid, targetKey);
-  $("private-target-name").textContent = privateTarget.name;
-  $("private-target-avatar").src = getUserAvatarSrc(privateTarget);
+  const chosenTarget = { ...selectedUser };
+  const targetKey = String(chosenTarget.uid || chosenTarget.name);
+  const candidatePairId = keyFor(currentUser.uid, targetKey);
+  await checkPrivatePinBeforeOpen(candidatePairId, chosenTarget.name, () => {
+    closeModal("profile-modal");
+    closeModal("private-inbox-modal");
+    privateTarget = chosenTarget;
+    privatePairId = candidatePairId;
+    $("private-target-name").textContent = privateTarget.name;
+    $("private-target-avatar").src = getUserAvatarSrc(privateTarget);
 
-  const savedBg = localStorage.getItem(`asl_private_bg_${privatePairId}`);
-  const msgBox = $("private-messages-box");
-  if (msgBox) {
-    msgBox.style.backgroundImage = savedBg ? `url("${savedBg}")` : "";
-    msgBox.innerHTML = `<div style="text-align:center;padding:18px;color:#64748b;font-size:.76rem">⏳ جارٍ تحميل أحدث الرسائل...</div>`;
-  }
+    const savedBg = localStorage.getItem(`asl_private_bg_${privatePairId}`);
+    const msgBox = $("private-messages-box");
+    if (msgBox) {
+      msgBox.style.backgroundImage = savedBg ? `url("${savedBg}")` : "";
+      msgBox.innerHTML = `<div style="text-align:center;padding:18px;color:#64748b;font-size:.76rem">⏳ جارٍ تحميل أحدث الرسائل...</div>`;
+    }
 
-  const isBlocked = localStorage.getItem(`asl_blocked_${privateTarget.uid}`) === "true";
-  const blockLbl = $("private-block-label");
-  if (blockLbl) blockLbl.textContent = isBlocked ? "إلغاء حظر الخاص لهذا العضو" : "إغلاق / حظر الخاص لهذا العضو";
+    const isBlocked = localStorage.getItem(`asl_blocked_${privateTarget.uid}`) === "true";
+    const blockLbl = $("private-block-label");
+    if (blockLbl) blockLbl.textContent = isBlocked ? "إلغاء حظر الخاص لهذا العضو" : "إغلاق / حظر الخاص لهذا العضو";
 
-  openModal("private-chat-modal");
-  try { _prevUnreadPrivateIds?.delete?.(privatePairId); } catch {}
-  setDoc(doc(db, `${P}privateInbox`, currentUser.uid, "threads", privatePairId), { unread: false }, { merge: true }).catch(() => {});
-  window.__aslFetchPrivateMessagesRest?.(privatePairId);
-  listenPrivate();
+    openModal("private-chat-modal");
+    try { _prevUnreadPrivateIds?.delete?.(privatePairId); } catch {}
+    setDoc(doc(db, `${P}privateInbox`, currentUser.uid, "threads", privatePairId), { unread: false }, { merge: true }).catch(() => {});
+    window.__aslFetchPrivateMessagesRest?.(privatePairId);
+    listenPrivate();
+  });
 };
 
 window._aslPrivateMsgsMap = window._aslPrivateMsgsMap || new Map();
@@ -15791,10 +16613,15 @@ function listenPrivate() {
       }
     }, { passive: true });
   }
-  const q = query(collection(db, `${P}privateMessages`, activePair, "messages"), orderBy("createdAt", "desc"), limit(80));
+  const pmLimit = window.__aslIsWeakNet ? 45 : 70;
+  const q = query(collection(db, `${P}privateMessages`, activePair, "messages"), orderBy("createdAt", "desc"), limit(pmLimit));
   unsubPrivate = onSnapshot(q, snap => {
     const modalOpen = !$("private-chat-modal")?.classList.contains("hidden") && privatePairId === activePair;
-    if (!snap.metadata?.fromCache) window.__aslServerPrivateSyncedPair = activePair;
+    if (!snap.metadata?.fromCache) {
+      window.__aslServerPrivateSyncedPair = activePair;
+      window.__aslLastServerAckAt = Date.now();
+      window.__aslRecordNetLatency?.(120, true);
+    }
     const docsList = [];
     snap.forEach(d => {
       if (window.__aslDeletedPrivateMsgIds.has(d.id)) return;
@@ -15999,15 +16826,18 @@ window.sendPrivateMessage = async () => {
   inp.value = "";
   inp.focus();
 
+  const activePair = privatePairId;
+  const activeTarget = { ...privateTarget };
   const myAvatarRaw = getUserAvatarSrc(currentUser);
   const senderAvatar = String(myAvatarRaw).length > 32000 ? avatarFor(currentUser.name) : myAvatarRaw;
+  const sentTime = nowTime();
   const payload = {
     sender: currentUser.name,
     senderUid: currentUser.uid,
     senderAvatar,
-    receiver: privateTarget.name,
+    receiver: activeTarget.name,
     text: text,
-    time: nowTime(),
+    time: sentTime,
     isRead: false,
     reply: privateReplyTo ? { sender: privateReplyTo.sender, text: privateReplyTo.text } : null,
     createdAtMs: Date.now(),
@@ -16016,19 +16846,62 @@ window.sendPrivateMessage = async () => {
 
   cancelPrivateQuote();
 
-  await addDoc(collection(db, `${P}privateMessages`, privatePairId, "messages"), payload);
+  const pmRef = doc(collection(db, `${P}privateMessages`, activePair, "messages"));
+  const pmId = pmRef.id;
+  window._aslPrivateMsgsMap.set(pmId, { id: pmId, ...payload, senderName: currentUser.name, isMe: true, pairId: activePair });
+  const msgBox = $("private-messages-box");
+  if (msgBox && privatePairId === activePair) {
+    if (!msgBox.querySelector(".pm-msg-row")) msgBox.innerHTML = "";
+    const qHtml = payload.reply ? `<div style="background:rgba(0,0,0,.35);border-right:3px solid #ec4899;padding:3px 7px;border-radius:4px;margin-bottom:4px;font-size:.68rem"><b>${safe(payload.reply.sender)}:</b> ${safe(payload.reply.text)}</div>` : "";
+    msgBox.insertAdjacentHTML("beforeend", `
+      <div class="pm-msg-row is-me" data-pm-id="${safe(pmId)}" style="opacity:.84">
+        <img class="pm-msg-avatar" loading="lazy" decoding="async" src="${safe(senderAvatar)}" alt="${safe(currentUser.name)}">
+        <div class="pm-msg-bubble" ondblclick="window.quotePrivateMsgById('${slug(pmId)}')">
+          ${qHtml}
+          <div>${typeof window.formatRichChatText === "function" ? window.formatRichChatText(text) : safe(text)}</div>
+          <div class="pm-reaction-line" data-pm-reaction-for="${safe(pmId)}"></div>
+          <div class="pm-msg-meta"><small>${safe(sentTime)}</small></div>
+        </div>
+        <button type="button" class="pm-msg-actions-trigger" aria-label="خيارات الرسالة" onclick="event.stopPropagation();window.togglePrivateMsgActions('${slug(pmId)}')"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+      </div>
+    `);
+    msgBox.scrollTop = msgBox.scrollHeight;
+  }
+
+  let sendOk = false;
+  try {
+    await Promise.race([
+      setDoc(pmRef, payload),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("pm-timeout")), 6500))
+    ]);
+    sendOk = true;
+  } catch {
+    try {
+      const restPayload = { ...payload, createdAt: { __fsServerTs: true } };
+      sendOk = Boolean(await window.__aslFastWriteDocRest?.(`${P}privateMessages/${encodeURIComponent(activePair)}/messages`, pmId, restPayload, 7000));
+    } catch { sendOk = false; }
+  }
+
+  if (!sendOk) {
+    window._aslPrivateMsgsMap?.delete(pmId);
+    document.querySelector(`#private-messages-box [data-pm-id="${pmId}"]`)?.remove();
+    toast("⚠️ تعذر إرسال الرسالة الخاصة، تحقق من الاتصال");
+    return;
+  }
+  const optEl = document.querySelector(`#private-messages-box [data-pm-id="${pmId}"]`);
+  if (optEl) optEl.style.opacity = "1";
   recordInteractionLevelProgress(1);
 
   if (!isPrimaryOwner(currentUser)) {
     addDoc(collection(db, `${P}privateAudit`), {
       sender: currentUser.name, senderUid: String(currentUser.uid || ""),
-      receiver: privateTarget.name, receiverUid: String(privateTarget.uid || ""),
-      text, type: "نص", time: nowTime(), createdAt: serverTimestamp()
+      receiver: activeTarget.name, receiverUid: String(activeTarget.uid || ""),
+      text, type: "نص", time: sentTime, createdAt: serverTimestamp()
     }).catch(() => {});
   }
 
-  setDoc(doc(db, `${P}privateInbox`, privateTarget.uid || privateTarget.name, "threads", privatePairId), {
-    pairId: privatePairId,
+  setDoc(doc(db, `${P}privateInbox`, activeTarget.uid || activeTarget.name, "threads", activePair), {
+    pairId: activePair,
     otherName: currentUser.name,
     otherUid: currentUser.uid,
     otherAvatar: senderAvatar,
@@ -16045,33 +16918,52 @@ window.openPrivateInbox = () => {
   }
   openModal("private-inbox-modal");
   if (unsubPrivateInbox) { try { unsubPrivateInbox(); } catch {} unsubPrivateInbox = null; }
-  unsubPrivateInbox = onSnapshot(query(collection(db, `${P}privateInbox`, currentUser.uid, "threads"), orderBy("lastTime", "desc")), snap => {
+  unsubPrivateInbox = onSnapshot(query(collection(db, `${P}privateInbox`, currentUser.uid, "threads"), orderBy("lastTime", "desc"), limit(40)), snap => {
     const c = $("private-inbox");
     if (!c) return;
     c.innerHTML = "";
     if (snap.empty) { c.innerHTML = "<div style='text-align:center;padding:15px;color:#94a3b8'>لا توجد رسائل خاصة بعد.</div>"; return; }
+    window.__aslPmLockServerCache = window.__aslPmLockServerCache || {};
+    const pinMap = getPmPinMap();
     snap.forEach(d => {
-      const t = d.data();
+      const t = d.data() || {};
+      if (t.isLocked === true && t.lockPinHash) {
+        const entry = { locked: true, hash: String(t.lockPinHash), otherName: String(t.otherName || ""), updatedAt: Number(t.updatedAtMs || Date.now()) };
+        window.__aslPmLockServerCache[d.id] = entry;
+        pinMap[d.id] = entry;
+      } else if (t.isLocked === false) {
+        window.__aslPmLockServerCache[d.id] = { locked: false, hash: "", cleared: true, updatedAt: Date.now() };
+        delete pinMap[d.id];
+      }
+      const isLocked = Boolean(pinMap[d.id]?.locked && pinMap[d.id]?.hash);
+      const otherName = String(t.otherName || "عضو");
+      const otherUid = String(t.otherUid || otherName);
       c.insertAdjacentHTML("beforeend", `
-        <div class="online-item" style="padding:10px;border-bottom:1px solid #1e3557;display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="openPrivateByName('${slug(t.otherName)}','${slug(t.otherUid)}')">
-          <div style="display:flex;align-items:center;gap:8px">
-            <img class="user-avatar" loading="lazy" decoding="async" src="${safe(t.otherAvatar || avatarFor(t.otherName))}">
-            <div>
-              <b style="color:#ffd700">${safe(t.otherName)}</b>
-              <div style="font-size:.7rem;color:#cbd5e1">${safe(t.lastText || "")}</div>
+        <div class="pm-inbox-row" data-pair-id="${safe(d.id)}">
+          <div class="pm-inbox-main" onclick="openPrivateByName('${slug(otherName)}','${slug(otherUid)}')">
+            <img class="user-avatar" loading="lazy" decoding="async" src="${safe(t.otherAvatar || avatarFor(otherName))}">
+            <div class="pm-inbox-meta">
+              <div class="pm-inbox-name-line">
+                <b style="color:#ffd700">${safe(otherName)}</b>
+                ${isLocked ? '<span class="pm-lock-tag">🔒 مقفلة</span>' : ''}
+              </div>
+              <div class="pm-inbox-last">${safe(isLocked ? "🔒 محادثة محمية برمز" : (t.lastText || ""))}</div>
             </div>
           </div>
-          ${t.unread ? '<span style="background:#ef4444;color:#fff;border-radius:20px;padding:2px 8px;font-size:.65rem;font-weight:bold">جديد 🔔</span>' : ''}
+          <div class="pm-inbox-actions">
+            ${t.unread ? '<span style="background:#ef4444;color:#fff;border-radius:20px;padding:2px 8px;font-size:.65rem;font-weight:bold">جديد 🔔</span>' : ''}
+            <button type="button" class="pm-thread-dots-btn" title="خيارات المحادثة" aria-label="خيارات المحادثة" onclick="event.stopPropagation();window.openPrivateThreadMenu('${slug(d.id)}','${slug(otherName)}','${slug(otherUid)}')">⋮</button>
+          </div>
         </div>
       `);
     });
+    savePmPinMap(pinMap);
   });
 };
 
 window.openPrivateByName = (encName, encUid) => {
   const name = decodeURIComponent(encName), uid = decodeURIComponent(encUid);
   selectedUser = { name, uid };
-  closeModal("private-inbox-modal");
   openPrivateChatFromProfile();
 };
 
@@ -16971,10 +17863,10 @@ async function checkContestAnswer(text, sender) {
   }
 }
 
-/* ==================== لوحة تحكم صاحب الشات (15 خيار) ==================== */
+/* ==================== لوحة تحكم صاحب الشات (16 خيار) ==================== */
 window.openOwnerDashboard = () => {
   if (!isAnyOwner(currentUser)) return alert("لوحة التحكم لصاحب الشات فقط");
-  $("owner-modal-title-text").textContent = isPrimaryOwner(currentUser) ? "👑 لوحة تحكم صاحب الشات (15 خيار)" : "👑 لوحة تحكم المالك المفوض (10 خيارات)";
+  $("owner-modal-title-text").textContent = isPrimaryOwner(currentUser) ? "👑 لوحة تحكم صاحب الشات (16 خيار)" : "👑 لوحة تحكم المالك المفوض (10 خيارات)";
   openModal("owner-chat-settings-modal");
   openOwnerSection("home");
 };
@@ -17003,6 +17895,7 @@ window.openOwnerSection = async kind => {
         <button onclick="openOwnerSection('loginpanel')">🚪 13 تخصيص لوحة الدخول</button>
         <button onclick="openOwnerSection('visitorsbg')">🦁 14 الزوار (خلفيات الذكر والأنثى)</button>
         <button onclick="openOwnerSection('exportfile')">📦 15 تنزيل الملف كامل</button>
+        <button onclick="openOwnerSection('ranknames')">🏷️ 16 أسماء الرتب</button>
       `;
     }
     b.innerHTML = `<div class="admin-panel-grid">${btns}</div>`;
@@ -17102,10 +17995,10 @@ window.openOwnerSection = async kind => {
       <div id="bans-list-box" style="max-height:40vh;overflow-y:auto;font-size:.75rem">جارٍ التحميل...</div>
       <button class="btn-submit" style="margin-top:8px" onclick="openOwnerSection('home')">رجوع</button>
     </div>`;
-    getDocs(collection(db, `${P}usersByName`)).then(snap => {
-      const bans = snap.docs.map(d => d.data()).filter(u => u.isBanned);
+    getDocs(query(collection(db, `${P}usersByName`), where("isBanned", "==", true), limit(50))).then(snap => {
+      const bans = snap.docs.map(d => d.data()).filter(u => u && u.isBanned);
       $("bans-list-box").innerHTML = bans.length ? bans.map(u => `<div style="padding:6px;border-bottom:1px solid #1e3557;display:flex;justify-content:space-between;align-items:center"><span>🚫 ${safe(u.name)}</span><button onclick="unbanUser('${safe(u.name)}','${safe(u.uid)}')" style="background:#10b981;border:0;color:#fff;border-radius:4px;padding:3px 8px;cursor:pointer">فك الحظر</button></div>`).join("") : "لا يوجد محظورين حالياً.";
-    });
+    }).catch(() => { if ($("bans-list-box")) $("bans-list-box").textContent = "تعذر تحميل قائمة المحظورين."; });
   } else if (kind === "protection") {
     const lp = window._siteLinkPermissions || { owner: true, prince: true, king: true };
     b.innerHTML = `<div style="padding:10px">
@@ -17264,6 +18157,54 @@ window.openOwnerSection = async kind => {
       </div>
       <button class="btn-submit" style="background:#475569;margin-top:8px" onclick="openOwnerSection('home')">رجوع</button>
     </div>`;
+  } else if (kind === "ranknames" && pri) {
+    const rankRows = RANKS.map(r => `
+      <div class="rankname-edit-row">
+        <div class="rn-badge"><i class="${r.icon}" style="color:${r.color}"></i><span>#${r.id}</span></div>
+        <input id="rank-title-input-${r.id}" class="edit-input" maxlength="32" value="${safe(r.title)}" placeholder="${safe(DEFAULT_RANK_TITLES?.[r.id] || r.title)}">
+      </div>
+    `).join("");
+    b.innerHTML = `<div style="padding:10px">
+      <h4>🏷️ 16 تعديل أسماء جميع الرتب (25 رتبة)</h4>
+      <p style="font-size:.7rem;color:#cbd5e1;margin-bottom:8px">عدّل اسم أي رتبة واضغط حفظ لتطبيق الاسم الجديد فوراً لدى الجميع:</p>
+      <div style="max-height:46vh;overflow-y:auto;padding-left:2px">${rankRows}</div>
+      <button class="btn-submit" style="margin-top:8px" onclick="saveCustomRankTitles()">💾 حفظ أسماء الرتب للجميع</button>
+      <button class="btn-submit" style="background:#dc2626!important;margin-top:5px" onclick="resetCustomRankTitles()">↺ استعادة الأسماء الافتراضية</button>
+      <button class="btn-submit" style="background:#475569;margin-top:5px" onclick="openOwnerSection('home')">رجوع</button>
+    </div>`;
+  }
+};
+
+window.saveCustomRankTitles = async () => {
+  if (!isPrimaryOwner(currentUser)) return toast("تعديل أسماء الرتب لصاحب الشات الرسمي فقط");
+  const nextMap = {};
+  RANKS.forEach(r => {
+    const val = ($("rank-title-input-" + r.id)?.value || "").trim().slice(0, 32);
+    const defTitle = String(DEFAULT_RANK_TITLES?.[r.id] || r.title);
+    if (val && val !== defTitle) nextMap[r.id] = val;
+  });
+  try {
+    await setDoc(doc(db, `${P}siteSettings`, "main"), { customRankTitles: nextMap }, { merge: true });
+    applySiteSettingsLocally({ customRankTitles: nextMap });
+    toast("✅ تم حفظ وتطبيق أسماء الرتب الجديدة للجميع");
+    openOwnerSection("home");
+  } catch {
+    toast("تعذر حفظ أسماء الرتب الآن");
+  }
+};
+
+window.resetCustomRankTitles = async () => {
+  if (!isPrimaryOwner(currentUser)) return toast("تعديل أسماء الرتب لصاحب الشات الرسمي فقط");
+  try {
+    await setDoc(doc(db, `${P}siteSettings`, "main"), { customRankTitles: {} }, { merge: true });
+    applySiteSettingsLocally({ customRankTitles: {} });
+    RANKS.forEach(r => {
+      const inp = $("rank-title-input-" + r.id);
+      if (inp) inp.value = String(DEFAULT_RANK_TITLES?.[r.id] || r.title);
+    });
+    toast("↺ تم استعادة الأسماء الافتراضية لجميع الرتب");
+  } catch {
+    toast("تعذر استعادة الأسماء الآن");
   }
 };
 
@@ -17610,6 +18551,11 @@ window.saveLinkPermissionsConfig = async () => {
 function applySiteSettingsLocally(d) {
   if (!d) return;
   window.__aslLiveSiteSettings = true;
+  if ("customRankTitles" in d) {
+    window._customRankTitles = (d.customRankTitles && typeof d.customRankTitles === "object") ? d.customRankTitles : {};
+    window.applyCustomRankTitles?.(window._customRankTitles);
+    if (typeof schedulePresenceUIUpdate === "function") schedulePresenceUIUpdate();
+  }
   if (d.linkPermissions && typeof d.linkPermissions === "object") {
     window._siteLinkPermissions = { owner: true, prince: true, king: true, ...d.linkPermissions };
   }
@@ -18465,6 +19411,14 @@ window.roomManageAction = async action => {
     closeModal("room-manage-modal");
     toast(nextLock ? "🔒 تم قفل الروم بنجاح" : "🔓 تم فتح الروم بنجاح");
     setDoc(doc(db, `${P}rooms`, r.id), { isLocked: nextLock }, { merge: true }).catch(() => {});
+    if (!nextLock) {
+      getDocs(query(collection(db, `${P}deviceRoomHolds`), where("roomId", "==", r.id), where("lockedHold", "==", true))).then(hSnap => {
+        const nowMs = Date.now();
+        hSnap.forEach(d => {
+          setDoc(d.ref, { lockedHold: false, roomId: "", roomName: "", updatedAtMs: nowMs }, { merge: true }).catch(() => {});
+        });
+      }).catch(() => {});
+    }
   } else if (action === "delete") {
     if (!isAnyOwner(currentUser)) return toast("حذف الروم لصاحب الشات فقط");
     if (r.id === "main" && !isPrimaryOwner(currentUser)) return toast("لا يمكن حذف الغرفة الرئيسية.");
@@ -18474,7 +19428,11 @@ window.roomManageAction = async action => {
 };
 
 function isRoomLockedForUser(roomObj) {
-  return Boolean(roomObj && roomObj.isLocked === true && !isAnyOwner(currentUser));
+  if (!roomObj || roomObj.isLocked !== true || isAnyOwner(currentUser)) return false;
+  if (window.isLockedRoomHoldActive?.() && String(roomObj.id) === String(window._aslActiveLockedRoomHold?.roomId || "")) {
+    return false;
+  }
+  return true;
 }
 
 function findFirstUnlockedRoom(list) {
@@ -18482,6 +19440,9 @@ function findFirstUnlockedRoom(list) {
 }
 
 window.recheckUnlockedRooms = async () => {
+  if (!isAnyOwner(currentUser) && window.isLockedRoomHoldActive?.()) {
+    return toast("🔒 أنت مقيد داخل هذه الغرفة المقفلة؛ لا يمكنك الخروج حتى يفتحها صاحب الشات الرسمي أو ينقلك");
+  }
   try {
     const snap = await getDocs(collection(db, `${P}rooms`));
     const docs = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) }));
@@ -18586,6 +19547,18 @@ async function applyRoomsSnapshotAndRender() {
     }
   }
 
+  if (currentUser && !isAnyOwner(currentUser) && window.isLockedRoomHoldActive?.()) {
+    const heldId = String(window._aslActiveLockedRoomHold?.roomId || "");
+    const heldRoom = list.find(r => r && String(r.id) === heldId) || null;
+    if (window._roomsServerLoaded && (!heldRoom || heldRoom.isLocked !== true)) {
+      window.clearDeviceLockedRoomHoldForUser?.(currentUser);
+    } else if (heldId && String(currentRoomId || "") !== heldId) {
+      $("room-locked-overlay")?.classList.add("hidden");
+      selectRoom(heldRoom?.name || window._aslActiveLockedRoomHold?.roomName || heldId, heldId, { bypassLock: true, fromOwnerMove: true });
+      return;
+    }
+  }
+
   const curRoom = list.find(r => r.id === currentRoomId);
   if (currentUser && isRoomLockedForUser(curRoom)) {
     if (currentMicSlot !== null) { try { await leaveMic(); } catch {} }
@@ -18684,6 +19657,9 @@ window.deleteRoom = async (id, immediate = false) => {
 };
 
 window.selectRoom = async (name, id = "main", opts = {}) => {
+  if (!isAnyOwner(currentUser) && window.isLockedRoomHoldActive?.() && String(id) !== String(window._aslActiveLockedRoomHold?.roomId || "") && !opts?.fromOwnerMove && !opts?.allowRelease) {
+    return toast("🔒 أنت مقيد داخل هذه الغرفة المقفلة؛ لا يمكنك الخروج حتى يفتحها صاحب الشات الرسمي أو ينقلك");
+  }
   let targetRoom = (window._roomsCache || []).find(x => x.id === id);
   if (!isAnyOwner(currentUser) && !opts?.bypassLock) {
     if (isRoomLockedForUser(targetRoom)) {
@@ -21481,15 +22457,84 @@ window.confirmMoveUserToRoom = async (encRoomId, encRoomName) => {
     const uMatch = users.get(target.name);
     targetUid = String(pMatch?.uid || uMatch?.uid || targetUid || ("u_" + slug(target.name).replace(/%/g, "")));
   }
-  const moveToken = Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  const nowMs = Date.now();
+  const moveToken = nowMs + "_" + Math.random().toString(36).slice(2, 7);
+  const destRoomObj = (window._roomsCache || []).find(r => r && String(r.id) === roomId) || null;
+  const pInfo = presenceCache.get(targetUid) || Array.from(presenceCache.values()).find(x => x && x.name === target.name) || null;
+  const uInfo = users.get(target.name) || null;
+  let targetDevId = String(target.deviceId || pInfo?.deviceId || uInfo?.deviceId || "");
+  let targetDevSig = String(target.deviceSig || pInfo?.deviceSig || uInfo?.deviceSig || "");
+  if ((!targetDevId || !targetDevSig) && !String(targetUid).startsWith("vguest_")) {
+    try {
+      const [pSnap, uSnap] = await Promise.race([
+        Promise.all([
+          getDoc(doc(db, `${P}presence`, targetUid)).catch(() => null),
+          target.name && !target.isVisitor ? getDoc(doc(db, `${P}usersByName`, target.name)).catch(() => null) : Promise.resolve(null)
+        ]),
+        new Promise(res => setTimeout(() => res([null, null]), 800))
+      ]);
+      const pD = pSnap?.exists?.() ? (pSnap.data() || {}) : {};
+      const uD = uSnap?.exists?.() ? (uSnap.data() || {}) : {};
+      if (!targetDevId) targetDevId = String(pD.deviceId || uD.deviceId || "");
+      if (!targetDevSig) targetDevSig = String(pD.deviceSig || uD.deviceSig || "");
+    } catch {}
+  }
+
+  const targetIsOwner = isAnyOwner(target) || isAnyOwner(uInfo) || isAnyOwner(pInfo);
+  const shouldHoldInLockedRoom = Boolean(isPrimaryOwner(currentUser) && destRoomObj && destRoomObj.isLocked === true && !targetIsOwner);
+  const shouldReleaseHold = Boolean(isPrimaryOwner(currentUser) && (!destRoomObj || destRoomObj.isLocked !== true) && !targetIsOwner);
+
+  const actionPayload = {
+    moveToRoomId: roomId,
+    moveToRoomName: roomName,
+    moveToken,
+    movedBy: String(currentUser.name || ""),
+    movedAtMs: nowMs
+  };
+  if (shouldHoldInLockedRoom) {
+    actionPayload.lockedRoomHold = {
+      roomId,
+      roomName,
+      lockedHold: true,
+      lockedBy: String(currentUser.name || ""),
+      updatedAtMs: nowMs
+    };
+  } else if (shouldReleaseHold) {
+    actionPayload.lockedRoomHold = null;
+  }
+
   try {
-    await setDoc(doc(db, `${P}accountActions`, targetUid), {
-      moveToRoomId: roomId,
-      moveToRoomName: roomName,
-      moveToken,
-      movedBy: String(currentUser.name || ""),
-      movedAtMs: Date.now()
-    }, { merge: true });
+    await setDoc(doc(db, `${P}accountActions`, targetUid), actionPayload, { merge: true });
+    const holdDocIds = getDeviceHoldDocIds(targetUid, targetDevId, targetDevSig);
+    if (shouldHoldInLockedRoom && holdDocIds.length) {
+      holdDocIds.forEach(hId => {
+        setDoc(doc(db, `${P}deviceRoomHolds`, hId), {
+          roomId,
+          roomName,
+          lockedHold: true,
+          targetUid,
+          targetName: String(target.name || ""),
+          targetDeviceId: targetDevId,
+          targetDeviceSig: targetDevSig,
+          lockedBy: String(currentUser.name || ""),
+          updatedAtMs: nowMs
+        }, { merge: true }).catch(() => {});
+      });
+    } else if (shouldReleaseHold) {
+      holdDocIds.forEach(hId => {
+        setDoc(doc(db, `${P}deviceRoomHolds`, hId), {
+          lockedHold: false,
+          roomId: "",
+          roomName: "",
+          updatedAtMs: nowMs
+        }, { merge: true }).catch(() => {});
+      });
+      getDocs(query(collection(db, `${P}deviceRoomHolds`), where("targetUid", "==", targetUid), where("lockedHold", "==", true))).then(hSnap => {
+        hSnap.forEach(d => {
+          setDoc(d.ref, { lockedHold: false, roomId: "", roomName: "", updatedAtMs: nowMs }, { merge: true }).catch(() => {});
+        });
+      }).catch(() => {});
+    }
     setDoc(doc(db, `${P}presence`, targetUid), { roomId, roomName }, { merge: true }).catch(() => {});
     if (target.name && !target.isVisitor) {
       setDoc(doc(db, `${P}usersByName`, target.name), { roomId }, { merge: true }).catch(() => {});
@@ -21507,7 +22552,7 @@ window.confirmMoveUserToRoom = async (encRoomId, encRoomName) => {
         }
       }
     }
-    toast(`✅ تم نقل ${target.name} إلى غرفة ${roomName}`);
+    toast(shouldHoldInLockedRoom ? `🔒 تم نقل وتقييد ${target.name} داخل الغرفة المقفلة ${roomName}` : `✅ تم نقل ${target.name} إلى غرفة ${roomName}`);
   } catch {
     toast("تعذر نقل العضو الآن");
   }
@@ -22286,7 +23331,8 @@ if (window.__aslPendingEarlyLogin && !currentUser) {
       document.head.appendChild(st);
     } catch {}
   };
-  mountCss();
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => setTimeout(mountCss, 0));
+  else setTimeout(mountCss, 0);
 })();
 </script>
 <script id="asl-deferred-bar-presets">
